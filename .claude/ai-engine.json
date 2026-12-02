@@ -37,11 +37,11 @@
     "summary": "csharp, dotnet-desktop"
   },
   "managed": {
-    ".claude/rules/ai-engine/dotnet.md": "5dad00dce1dc9e91349d4d5e661a5aea83a693da4242bdb34ecefd5e79ed4772",
-    ".claude/rules/ai-engine/testing.md": "6f7be0b8d4338118a2853c11991f59f9c028ca8873306ecb53631ddedc450142",
-    ".claude/rules/ai-engine/sql.md": "19b2878c9071ec285b078c811526f85683a3346856d0ca479117923b8e813cbe",
-    ".claude/rules/ai-engine/ui.md": "dc85a9837e0441ba7d5e43386e8f410f4112025daf6a4ab275a466fd76abd453",
-    ".claude/rules/ai-engine/docker-ci.md": "3d6ba6cf514abe7dc45ca4bfdf866d456790783a0748ab46833ceb8b6cae6068"
+    ".claude/rules/ai-engine/dotnet.md": "3ae8738e185bc754d79f2f341ad6024698c75c62d7f7efa5b133b514eaf831f4",
+    ".claude/rules/ai-engine/testing.md": "658345edd5390ba3e16959205f0470211ca46906534da8e39e61f0a3ef70e8c5",
+    ".claude/rules/ai-engine/sql.md": "5d3b91f972480bc79d4b90506be6ff87b98ba8397f16c8cafbca7d44f70bdd21",
+    ".claude/rules/ai-engine/ui.md": "1b387f0a0f91d7f869951d8ed72aa3309bbbd0b375793e30f9db464e643b6d43",
+    ".claude/rules/ai-engine/docker-ci.md": "40bee4d57548f17772c85620df2b8b1eb0f767369c716c36e23f56005bf4b2d5"
   },
   "installedAt": "2026-11-26T10:07:59.8626081-03:00"
 }
