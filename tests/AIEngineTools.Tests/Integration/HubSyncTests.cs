@@ -148,6 +148,26 @@ public sealed class HubSyncTests
     }
 
     [Fact]
+    public async Task Local_edit_equal_to_the_new_release_is_adopted_instead_of_preserved()
+    {
+        await using var hub = await TestHub.CreateAsync();
+        await hub.ReleaseAndPromoteAsync();
+        var dir = hub.DotnetProject("api");
+        var project = hub.App.Registry.Add(dir);
+        await hub.App.Sync.SyncAsync(project.Id, null, false, false, false, null, CancellationToken.None);
+        var rule = Path.Combine(dir, ".claude", "rules", "ai-engine", "dotnet.md");
+        File.AppendAllText(rule, "\n- hub update\n");
+
+        File.AppendAllText(Path.Combine(hub.Paths.Framework, "rules", "dotnet.md"), "\n- hub update\n");
+        hub.SetVersion(TestHub.NextVersion);
+        await hub.ReleaseAndPromoteAsync();
+        var result = (await hub.App.Sync.SyncAsync(project.Id, null, false, false, false, null, CancellationToken.None)).Single();
+
+        Assert.DoesNotContain("preserved", result.Reason ?? "", StringComparison.Ordinal);
+        Assert.All(ProjectInstaller.Drift(dir), d => Assert.Equal("ok", d.State));
+    }
+
+    [Fact]
     public async Task Init_is_idempotent_and_rollback_restores_and_removes_created_files()
     {
         await using var hub = await TestHub.CreateAsync();

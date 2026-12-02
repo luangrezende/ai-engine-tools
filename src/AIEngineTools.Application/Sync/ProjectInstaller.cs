@@ -147,19 +147,18 @@ public static class ProjectInstaller
             var content = File.ReadAllText(source);
             var target = Path.Combine(project, rel);
             var current = Files.ReadOrNull(target);
+            // A file that already matches this release has nothing left to preserve, even if it was edited by hand.
+            if (current is not null && Hashing.NormalizeNewlines(current) == Hashing.NormalizeNewlines(content))
+            {
+                managed[rel] = Hashing.TextSha256(content);
+                continue;
+            }
             if (current is not null && !o.Force && (!managed.TryGetValue(rel, out var hash) || !Unchanged(current, hash)))
             {
                 notes.Add(managed.ContainsKey(rel) ? $"preserved (edited locally): {rel}" : $"preserved (project\'s own file): {rel}");
                 continue;
             }
-            if (current is null || Hashing.NormalizeNewlines(current) != Hashing.NormalizeNewlines(content))
-            {
-                writes.Add((target, content, rel));
-            }
-            else
-            {
-                managed[rel] = Hashing.TextSha256(content);
-            }
+            writes.Add((target, content, rel));
         }
         foreach (var rel in managed.Keys.Where(k => !wanted.Contains(k)).ToList())
         {
