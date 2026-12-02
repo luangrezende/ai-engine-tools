@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/.env)",
+      "Read(**/secrets/**)",
+      "Read(**/*.pem)",
+      "Read(**/*.pfx)",
+      "Read(**/id_rsa*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)"
+    ],
+    "ask": [
+      "Bash(git push*)"
+    ]
+  },
+  "enabledPlugins": {
+    "engineering-core@ai-engine-tools": true,
+    "backend@ai-engine-tools": true,
+    "quality-assurance@ai-engine-tools": true,
+    "security@ai-engine-tools": true,
+    "database@ai-engine-tools": true,
+    "frontend@ai-engine-tools": true,
+    "design@ai-engine-tools": true,
+    "devops@ai-engine-tools": true
+  }
+}

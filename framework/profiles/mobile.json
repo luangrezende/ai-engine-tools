@@ -1,0 +1,17 @@
+{
+  "name": "mobile",
+  "description": "Mobile (React Native/Expo) and touch UX.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "frontend",
+    "design",
+    "quality-assurance"
+  ],
+  "rules": [
+    "ui",
+    "mobile"
+  ],
+  "mcp": []
+}

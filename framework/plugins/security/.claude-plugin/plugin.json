@@ -1,0 +1,11 @@
+{
+  "name": "security",
+  "version": "1.0.0",
+  "description": "Application security, threats, dependencies and supply chain.",
+  "author": {
+    "name": "Luan Gomes"
+  },
+  "keywords": [
+    "security"
+  ]
+}

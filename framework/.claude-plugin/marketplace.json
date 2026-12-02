@@ -1,0 +1,89 @@
+{
+  "name": "ai-engine-tools",
+  "owner": {
+    "name": "Luan Gomes"
+  },
+  "metadata": {
+    "description": "AI Engine Tools marketplace: engineering resources distributed by profile.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "engineering-core",
+      "source": "./plugins/engineering-core",
+      "description": "AI Engine Tools core: deterministic guard, single-use APPROVE authorization, checkpoints, local metrics, pending items and framework commands.",
+      "version": "1.0.0",
+      "category": "productivity"
+    },
+    {
+      "name": "backend",
+      "source": "./plugins/backend",
+      "description": ".NET, Go, Node.js, APIs, integrations, distributed systems and backend performance.",
+      "version": "1.0.0",
+      "category": "development"
+    },
+    {
+      "name": "frontend",
+      "source": "./plugins/frontend",
+      "description": "React, Next.js, Angular, TypeScript, web, Windows desktop and mobile.",
+      "version": "1.0.0",
+      "category": "development"
+    },
+    {
+      "name": "design",
+      "source": "./plugins/design",
+      "description": "UI, UX, design system, accessibility, visual QA and mobile UX.",
+      "version": "1.0.0",
+      "category": "design"
+    },
+    {
+      "name": "quality-assurance",
+      "source": "./plugins/quality-assurance",
+      "description": "Test strategy, Playwright E2E, regression and real-user simulation.",
+      "version": "1.0.0",
+      "category": "testing"
+    },
+    {
+      "name": "security",
+      "source": "./plugins/security",
+      "description": "Application security, threats, dependencies and supply chain.",
+      "version": "1.0.0",
+      "category": "security"
+    },
+    {
+      "name": "devops",
+      "source": "./plugins/devops",
+      "description": "Containers, CI/CD, cloud, IaC, observability and infrastructure.",
+      "version": "1.0.0",
+      "category": "devops"
+    },
+    {
+      "name": "database",
+      "source": "./plugins/database",
+      "description": "PostgreSQL, SQL Server, SQLite, Redis, migrations and query performance.",
+      "version": "1.0.0",
+      "category": "database"
+    },
+    {
+      "name": "ai-engineering",
+      "source": "./plugins/ai-engineering",
+      "description": "LLM, RAG, agents, local models, evaluation, AI cost and voice.",
+      "version": "1.0.0",
+      "category": "ai"
+    },
+    {
+      "name": "product-engineering",
+      "source": "./plugins/product-engineering",
+      "description": "Product, SaaS, conversion and technical documentation.",
+      "version": "1.0.0",
+      "category": "product"
+    },
+    {
+      "name": "engineering-hub",
+      "source": "./plugins/engineering-hub",
+      "description": "Maintenance of the hub itself: audits, releases, sync, dependencies, learning and governance.",
+      "version": "1.0.0",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "devops",
+  "version": "1.0.0",
+  "description": "Containers, CI/CD, cloud, IaC, observability and infrastructure.",
+  "author": {
+    "name": "Luan Gomes"
+  },
+  "keywords": [
+    "devops"
+  ]
+}

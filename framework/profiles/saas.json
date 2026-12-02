@@ -1,0 +1,17 @@
+{
+  "name": "saas",
+  "description": "B2B SaaS: multi-tenancy, billing, onboarding, conversion.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "product-engineering",
+    "security",
+    "database",
+    "design"
+  ],
+  "rules": [
+    "multitenancy"
+  ],
+  "mcp": []
+}

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\AIEngineTools.Core\AIEngineTools.Core.csproj" />
+    <ProjectReference Include="..\AIEngineTools.Contracts\AIEngineTools.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AIEngineTools.Tests" />
+  </ItemGroup>
+</Project>

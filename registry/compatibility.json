@@ -1,0 +1,6 @@
+{
+  "claudeCode": ">=2.1.128",
+  "node": ">=20",
+  "dotnet": "10.0",
+  "platforms": "windows (app, worker, cli); portable hooks (node)"
+}

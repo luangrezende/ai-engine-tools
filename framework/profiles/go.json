@@ -1,0 +1,17 @@
+{
+  "name": "go",
+  "description": "Go: services, concurrency, tests.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "backend",
+    "quality-assurance",
+    "security"
+  ],
+  "rules": [
+    "go",
+    "testing"
+  ],
+  "mcp": []
+}

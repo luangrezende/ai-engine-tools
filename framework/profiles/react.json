@@ -1,0 +1,21 @@
+{
+  "name": "react",
+  "description": "React + TypeScript on the client.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "frontend",
+    "design",
+    "quality-assurance"
+  ],
+  "rules": [
+    "typescript",
+    "react",
+    "ui",
+    "testing"
+  ],
+  "mcp": [
+    "playwright"
+  ]
+}

@@ -1,0 +1,96 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+             xmlns:l="using:AIEngineTools.Desktop.Localization"
+             x:Class="AIEngineTools.Desktop.Views.UsageView"
+             x:DataType="vm:UsageViewModel">
+  <UserControl.Resources>
+    <DataTemplate x:Key="KpiTile" x:DataType="vm:Kpi">
+      <Border Classes="panel" Width="176" Margin="0,0,12,12" Padding="14,12">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="label" Text="{Binding Label}" />
+          <TextBlock Classes="kpi" Classes.unknown="{Binding !Measured}" Text="{Binding Value}" />
+          <TextBlock Classes="muted caption" Text="{Binding Detail}" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="Line" x:DataType="vm:LineItem">
+      <Border Classes="row">
+        <Grid ColumnDefinitions="2*,3*,Auto" ColumnSpacing="12">
+          <TextBlock Text="{Binding Primary}" TextTrimming="CharacterEllipsis" />
+          <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Secondary}" TextTrimming="CharacterEllipsis" />
+          <TextBlock Grid.Column="2" Classes="muted caption" Text="{Binding Meta}" />
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+  <ScrollViewer>
+    <StackPanel Spacing="16">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="section" Text="{l:T 'Tokens (30 days)'}" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Classes="btn" Command="{Binding IngestCommand}" Content="{l:T 'Read Claude Code logs'}" />
+      </Grid>
+      <TextBlock Classes="muted" IsVisible="{Binding !HasUsage}" Text="{l:T 'No usage data. Use Read Claude Code logs.'}" />
+      <ItemsControl ItemsSource="{Binding Tokens}" ItemTemplate="{StaticResource KpiTile}" IsVisible="{Binding HasUsage}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      </ItemsControl>
+      <TextBlock Classes="muted caption" Text="{Binding CostBasis}" TextWrapping="Wrap" IsVisible="{Binding HasUsage}" />
+      <Grid ColumnDefinitions="*,24,*" IsVisible="{Binding HasUsage}">
+        <StackPanel Spacing="6">
+          <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'By project'}" /></Border>
+          <ItemsControl ItemsSource="{Binding ByProject}" ItemTemplate="{StaticResource Line}" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Spacing="6">
+          <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'By model'}" /></Border>
+          <ItemsControl ItemsSource="{Binding ByModel}" ItemTemplate="{StaticResource Line}" />
+        </StackPanel>
+      </Grid>
+
+      <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+        <TextBlock Classes="section" Text="{l:T 'Context efficiency'}" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Classes="btn" Command="{Binding MeasureEfficiencyCommand}" Content="{l:T 'Measure last 7 days'}" />
+      </Grid>
+      <TextBlock Classes="muted" IsVisible="{Binding !HasEfficiency}" Text="{l:T 'No measurement yet. The first one becomes the baseline for the next ones.'}" TextWrapping="Wrap" />
+      <ItemsControl ItemsSource="{Binding Efficiency}" ItemTemplate="{StaticResource KpiTile}" IsVisible="{Binding HasEfficiency}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      </ItemsControl>
+      <Grid ColumnDefinitions="*,24,*" IsVisible="{Binding HasEfficiency}">
+        <StackPanel Spacing="6">
+          <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Loaded at session start (estimated)'}" /></Border>
+          <ItemsControl ItemsSource="{Binding EfficiencyStart}" ItemTemplate="{StaticResource Line}" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Spacing="6">
+          <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Waste'}" /></Border>
+          <ItemsControl ItemsSource="{Binding EfficiencyFindings}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:LineItem">
+                <Border Classes="row">
+                  <StackPanel Spacing="1">
+                    <TextBlock Text="{Binding Primary}" TextWrapping="Wrap" />
+                    <TextBlock Classes="muted caption" Text="{Binding Secondary}" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Grid>
+      <TextBlock Classes="muted caption" Text="{Binding EfficiencyBasis}" TextWrapping="Wrap" IsVisible="{Binding HasEfficiency}" />
+
+      <TextBlock Classes="section" Text="{l:T 'Machine now'}" Margin="0,8,0,0" />
+      <ItemsControl ItemsSource="{Binding Machine}" ItemTemplate="{StaticResource KpiTile}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      </ItemsControl>
+      <Grid ColumnDefinitions="*,24,*">
+        <StackPanel Spacing="6" IsVisible="{Binding HasProcesses}">
+          <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Related processes'}" /></Border>
+          <ItemsControl ItemsSource="{Binding Processes}" ItemTemplate="{StaticResource Line}" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Spacing="6" IsVisible="{Binding HasDurations}">
+          <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Audit duration'}" /></Border>
+          <ItemsControl ItemsSource="{Binding Durations}" ItemTemplate="{StaticResource Line}" />
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

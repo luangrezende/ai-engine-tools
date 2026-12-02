@@ -1,0 +1,12 @@
+{
+  "name": "nextjs",
+  "description": "Next.js (App Router), server/client rendering.",
+  "extends": [
+    "react"
+  ],
+  "plugins": [],
+  "rules": [
+    "nextjs"
+  ],
+  "mcp": []
+}

@@ -1,0 +1,10 @@
+{
+  "command": "npx",
+  "args": [
+    "-y",
+    "chrome-devtools-mcp@1.14.0",
+    "--isolated",
+    "--no-usage-statistics",
+    "--no-performance-crux"
+  ]
+}

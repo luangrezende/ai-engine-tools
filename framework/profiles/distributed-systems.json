@@ -1,0 +1,16 @@
+{
+  "name": "distributed-systems",
+  "description": "Messaging, eventual consistency, resilience and observability.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "backend",
+    "devops",
+    "database"
+  ],
+  "rules": [
+    "distributed"
+  ],
+  "mcp": []
+}

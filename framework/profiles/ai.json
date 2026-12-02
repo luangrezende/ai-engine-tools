@@ -1,0 +1,15 @@
+{
+  "name": "ai",
+  "description": "LLM apps, RAG, agents, local models and voice.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "ai-engineering",
+    "security"
+  ],
+  "rules": [
+    "ai"
+  ],
+  "mcp": []
+}

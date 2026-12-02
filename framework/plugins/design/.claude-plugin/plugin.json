@@ -1,0 +1,11 @@
+{
+  "name": "design",
+  "version": "1.0.0",
+  "description": "UI, UX, design systems, accessibility, visual QA and mobile UX.",
+  "author": {
+    "name": "Luan Gomes"
+  },
+  "keywords": [
+    "design"
+  ]
+}

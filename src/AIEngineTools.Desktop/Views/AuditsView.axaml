@@ -1,0 +1,100 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+             xmlns:l="using:AIEngineTools.Desktop.Localization"
+             x:Class="AIEngineTools.Desktop.Views.AuditsView"
+             x:DataType="vm:AuditsViewModel">
+  <Grid RowDefinitions="Auto,*" ColumnDefinitions="3*,20,2*">
+    <WrapPanel Grid.ColumnSpan="3" Margin="0,0,0,8">
+      <ComboBox ItemsSource="{Binding ProjectOptions}" SelectedItem="{Binding SelectedProject}" MinWidth="200" MaxWidth="260" Margin="0,0,8,8" PlaceholderText="{l:T 'Project'}" AutomationProperties.Name="{l:T 'Project'}" />
+      <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" MinWidth="130" Margin="0,0,8,8" AutomationProperties.Name="{l:T 'Mode'}" />
+      <Button Classes="btn primary" Command="{Binding RunHereCommand}" Content="{l:T 'Audit'}" Margin="0,0,8,8" ToolTip.Tip="{l:T 'Runs in this window and shows the findings below'}" />
+      <Button Classes="btn" Command="{Binding RunSelectedCommand}" Content="{l:T 'Audit in background'}" Margin="0,0,8,8" ToolTip.Tip="{l:T 'Sends it to the worker; closing the window does not stop it'}" />
+      <Button Classes="btn" Command="{Binding RunAllCommand}" Content="{l:T 'Audit all'}" Margin="0,0,8,8" ToolTip.Tip="{l:T 'Sends an audit of every project to the worker'}" />
+      <Button Classes="btn" Command="{Binding RunFrameworkCommand}" Content="{l:T 'Audit framework'}" Margin="0,0,8,8" ToolTip.Tip="{l:T 'Sends an audit of the framework itself to the worker'}" />
+    </WrapPanel>
+    <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*">
+      <Border Classes="header" Padding="8,0,8,6">
+        <Grid ColumnDefinitions="64,150,*">
+          <TextBlock Classes="label" Text="{l:T 'Priority'}" />
+          <TextBlock Grid.Column="1" Classes="label" Text="{l:T 'Category'}" />
+          <TextBlock Grid.Column="2" Classes="label" Text="{l:T 'Finding'}" />
+        </Grid>
+      </Border>
+      <TextBlock Grid.Row="1" Classes="muted" Margin="8,10" IsVisible="{Binding !HasFindings}" Text="{l:T 'The last audit of this project found nothing.'}" />
+      <ListBox Grid.Row="2" Classes="table" ItemsSource="{Binding Findings}" AutomationProperties.Name="{l:T 'Findings'}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:FindingRow">
+            <Border Classes="row">
+              <Grid ColumnDefinitions="64,150,*">
+                <TextBlock Text="{Binding Priority}" Classes.p1="{Binding Priority, Converter={x:Static vm:Tones.IsP1}}" Classes.p2="{Binding Priority, Converter={x:Static vm:Tones.IsP2}}" Classes.p4="{Binding Priority, Converter={x:Static vm:Tones.IsP4}}" />
+                <StackPanel Grid.Column="1" Spacing="1">
+                  <TextBlock Classes="caption" Text="{Binding Category}" />
+                  <TextBlock Classes="caption attention" Text="{Binding Class}" IsVisible="{Binding Class, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Spacing="1">
+                  <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
+                  <TextBlock Classes="muted caption" Text="{Binding Evidence}" TextWrapping="Wrap" />
+                  <TextBlock Classes="muted caption" Text="{Binding Local}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Grid>
+    <ScrollViewer Grid.Row="1" Grid.Column="2">
+      <StackPanel Spacing="8">
+        <StackPanel Spacing="8" IsVisible="{Binding HasJobs}">
+          <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Worker tasks'}" /></Border>
+          <ListBox Classes="table" ItemsSource="{Binding Jobs}" SelectedItem="{Binding SelectedJob}" AutomationProperties.Name="{l:T 'Worker tasks'}">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:JobRow">
+                <Border Classes="row">
+                  <StackPanel Spacing="1">
+                    <TextBlock Text="{Binding Primary}" Classes.error="{Binding Tone, Converter={x:Static vm:Tones.IsError}}" />
+                    <TextBlock Classes="muted caption" Text="{Binding Secondary}" />
+                    <TextBlock Classes="muted caption" Text="{Binding Meta}" TextWrapping="Wrap" IsVisible="{Binding Meta, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <Button Classes="btn ghost" Command="{Binding CancelJobCommand}" Content="{l:T 'Cancel selected task'}" HorizontalAlignment="Left" />
+        </StackPanel>
+        <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'History'}" /></Border>
+        <TextBlock Classes="muted" IsVisible="{Binding !HasRuns}" Text="{l:T 'No audits yet.'}" />
+        <StackPanel IsVisible="{Binding ComparisonTitle, Converter={x:Static ObjectConverters.IsNotNull}}" Spacing="2">
+          <TextBlock Classes="caption" FontWeight="SemiBold" Text="{Binding ComparisonTitle}" TextWrapping="Wrap" />
+          <ItemsControl ItemsSource="{Binding Comparison}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <TextBlock Classes="caption" Text="{Binding}" TextWrapping="Wrap" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+        <ListBox Classes="table" ItemsSource="{Binding Runs}" SelectedItem="{Binding SelectedRun}" AutomationProperties.Name="{l:T 'Audit history'}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:AuditRow">
+              <Border Classes="row">
+                <StackPanel Spacing="1">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="{Binding Project}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="1" Classes="muted caption" Text="{Binding When}" />
+                  </Grid>
+                  <TextBlock Classes="muted caption" Text="{Binding Header}" />
+                  <TextBlock Classes="caption" Text="{Binding Summary}" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <WrapPanel IsVisible="{Binding SelectedRun, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <Button Classes="btn ghost" Command="{Binding RetryRunCommand}" Content="{l:T 'Run again'}" Margin="0,0,8,4" ToolTip.Tip="{l:T 'New audit of the same project and mode'}" />
+          <Button Classes="btn ghost" Command="{Binding CompareRunCommand}" Content="{l:T 'Compare with previous'}" Margin="0,0,8,4" ToolTip.Tip="{l:T 'Findings added and resolved since the previous audit of the project'}" />
+        </WrapPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Engine Tools project catalog",
+  "type": "object",
+  "required": [
+    "version",
+    "projects"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "path",
+          "enabled",
+          "profiles",
+          "sync",
+          "audit"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^\\$\\{[A-Z_][A-Z0-9_]*\\}",
+            "description": "sempre relativo a uma raiz local; caminho absoluto não entra no catálogo"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "confidentiality": {
+            "enum": [
+              "personal",
+              "commercial",
+              "professional"
+            ]
+          },
+          "profiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "environments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sync": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "channel": {
+                "enum": [
+                  "stable",
+                  "preview",
+                  "development"
+                ]
+              },
+              "auto": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "audit": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "frequency": {
+                "type": "string"
+              },
+              "deep": {
+                "type": "string"
+              },
+              "autoFix": {
+                "enum": [
+                  "off",
+                  "worktree",
+                  "worktree-commit"
+                ]
+              },
+              "autoUpdate": {
+                "enum": [
+                  "none",
+                  "patch",
+                  "minor"
+                ]
+              },
+              "timeoutMinutes": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          "restrictions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exclusions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "resource",
+                "reason"
+              ]
+            }
+          },
+          "settings": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "pendingFile": {
+                "type": "string"
+              },
+              "scope": {
+                "enum": [
+                  "project",
+                  "local"
+                ]
+              },
+              "mcp": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "commands": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "build": {
+                    "type": "string"
+                  },
+                  "test": {
+                    "type": "string"
+                  },
+                  "lint": {
+                    "type": "string"
+                  }
+                }
+              },
+              "permissions": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "deny": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "ask": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

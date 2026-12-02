@@ -1,0 +1,47 @@
+{
+  "framework": "ai-engine-tools",
+  "channel": "stable",
+  "scope": "project",
+  "profiles": [
+    "dotnet",
+    "desktop",
+    "infra"
+  ],
+  "plugins": [
+    "engineering-core",
+    "backend",
+    "quality-assurance",
+    "security",
+    "database",
+    "frontend",
+    "design",
+    "devops"
+  ],
+  "mcp": [],
+  "stack": {
+    "languages": [
+      "csharp"
+    ],
+    "frameworks": [
+      "dotnet-desktop"
+    ],
+    "tests": [
+      "xunit"
+    ],
+    "tools": [
+      "github-actions",
+      "sql"
+    ],
+    "architecture": [],
+    "signals": [],
+    "summary": "csharp, dotnet-desktop"
+  },
+  "managed": {
+    ".claude/rules/ai-engine/dotnet.md": "5dad00dce1dc9e91349d4d5e661a5aea83a693da4242bdb34ecefd5e79ed4772",
+    ".claude/rules/ai-engine/testing.md": "6f7be0b8d4338118a2853c11991f59f9c028ca8873306ecb53631ddedc450142",
+    ".claude/rules/ai-engine/sql.md": "19b2878c9071ec285b078c811526f85683a3346856d0ca479117923b8e813cbe",
+    ".claude/rules/ai-engine/ui.md": "dc85a9837e0441ba7d5e43386e8f410f4112025daf6a4ab275a466fd76abd453",
+    ".claude/rules/ai-engine/docker-ci.md": "3d6ba6cf514abe7dc45ca4bfdf866d456790783a0748ab46833ceb8b6cae6068"
+  },
+  "installedAt": "2026-11-26T10:07:59.8626081-03:00"
+}

@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+             xmlns:l="using:AIEngineTools.Desktop.Localization"
+             x:Class="AIEngineTools.Desktop.Views.OverviewView"
+             x:DataType="vm:OverviewViewModel">
+  <UserControl.Resources>
+    <DataTemplate x:Key="KpiTile" x:DataType="vm:Kpi">
+      <Border Classes="panel" Width="196" Margin="0,0,12,12" Padding="14,12">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="label" Text="{Binding Label}" />
+          <TextBlock Classes="kpi" Classes.unknown="{Binding !Measured}" Text="{Binding Value}" />
+          <TextBlock Classes="muted caption" Text="{Binding Detail}" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="Line" x:DataType="vm:LineItem">
+      <Border Classes="row">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <StackPanel Spacing="1">
+            <TextBlock Text="{Binding Primary}" TextTrimming="CharacterEllipsis" Classes.attention="{Binding Tone, Converter={x:Static vm:Tones.IsAttention}}"
+                       Classes.error="{Binding Tone, Converter={x:Static vm:Tones.IsError}}" />
+            <TextBlock Classes="muted caption" Text="{Binding Secondary}" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+          <TextBlock Grid.Column="1" Classes="muted caption" Text="{Binding Meta}" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+  <ScrollViewer>
+    <StackPanel Spacing="20" Margin="0,0,14,0">
+      <ItemsControl ItemsSource="{Binding Kpis}" ItemTemplate="{StaticResource KpiTile}" IsVisible="{Binding HasProjects}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+      </ItemsControl>
+      <Border Classes="infobar" IsVisible="{Binding !HasProjects}">
+        <TextBlock Text="{l:T 'No projects yet. Add a folder in Projects.'}" TextWrapping="Wrap" />
+      </Border>
+      <StackPanel Spacing="6" IsVisible="{Binding HasProjects}">
+        <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Projects'}" /></Border>
+        <ItemsControl ItemsSource="{Binding Projects}" ItemTemplate="{StaticResource Line}" />
+      </StackPanel>
+      <StackPanel Spacing="6" IsVisible="{Binding HasActivities}">
+        <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Recent activity'}" /></Border>
+        <ItemsControl ItemsSource="{Binding Activities}" ItemTemplate="{StaticResource Line}" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,11 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": ".NET, Go, Node.js, APIs, integrations, distributed systems and backend performance.",
+  "author": {
+    "name": "Luan Gomes"
+  },
+  "keywords": [
+    "development"
+  ]
+}

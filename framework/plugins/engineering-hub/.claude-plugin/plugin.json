@@ -1,0 +1,11 @@
+{
+  "name": "engineering-hub",
+  "version": "1.0.0",
+  "description": "Hub self-maintenance - audits, releases, sync, dependencies, learning and governance.",
+  "author": {
+    "name": "Luan Gomes"
+  },
+  "keywords": [
+    "productivity"
+  ]
+}

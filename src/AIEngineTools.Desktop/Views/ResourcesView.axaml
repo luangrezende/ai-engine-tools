@@ -1,0 +1,96 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+             xmlns:l="using:AIEngineTools.Desktop.Localization"
+             x:Class="AIEngineTools.Desktop.Views.ResourcesView"
+             x:DataType="vm:ResourcesViewModel">
+  <Grid RowDefinitions="Auto,Auto,*" ColumnDefinitions="2*,20,3*">
+    <!-- Filters on the left, catalog-wide actions on the right; creating an item lives under the list it adds to. -->
+    <Grid Grid.ColumnSpan="3" ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,0,0,8">
+      <WrapPanel>
+        <TextBox Classes="field" Text="{Binding Search}" PlaceholderText="{l:T 'Search by name, plugin or description'}" MinWidth="260" Margin="0,0,8,8" AutomationProperties.Name="{l:T 'Search'}" />
+        <ComboBox ItemsSource="{Binding ProjectOptions}" SelectedItem="{Binding SelectedProject}" MinWidth="170" MaxWidth="280" Margin="0,0,8,8" ToolTip.Tip="{l:T 'Project used to show whether the item is active'}" AutomationProperties.Name="{l:T 'Project'}" />
+      </WrapPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+        <TextBlock Classes="muted caption" Text="{Binding ReleaseState}" VerticalAlignment="Center" MaxWidth="260" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding ReleaseState}" />
+        <Button Classes="btn ghost" Command="{Binding ValidateCommand}" Content="{l:T 'Validate all'}" />
+        <Button Classes="btn" Command="{Binding ReleaseCommand}" Content="{l:T 'Publish to preview'}" ToolTip.Tip="{l:T 'Validates, runs the sandbox and publishes a preview release; stable is in Settings'}" />
+      </StackPanel>
+    </Grid>
+    <TextBlock Grid.Row="1" Grid.ColumnSpan="3" Classes="attention caption" Text="{Binding Overview}" IsVisible="{Binding HasOverview}" TextWrapping="Wrap" Margin="0,0,0,8" />
+    <Grid Grid.Row="2" RowDefinitions="*,Auto">
+    <ListBox Classes="table" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" AutomationProperties.Name="{l:T 'Catalog items'}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:ResourceRow">
+          <Border Classes="row">
+            <StackPanel Spacing="2">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="1" Classes="muted caption" Text="{Binding Kind}" />
+              </Grid>
+              <TextBlock Classes="muted caption" Text="{Binding Description}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+              <TextBlock Classes="attention caption" Text="{Binding State}" IsVisible="{Binding State, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <Border Grid.Row="1" BorderBrush="{DynamicResource SectionDividerBrush}" BorderThickness="0,1,0,0" Padding="0,10,0,0" Margin="0,8,0,0" IsVisible="{Binding CanCreate}">
+      <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+        <ComboBox ItemsSource="{Binding Plugins}" SelectedItem="{Binding NewPlugin}" HorizontalAlignment="Stretch" AutomationProperties.Name="Plugin" />
+        <TextBox Grid.Column="1" Classes="field" Text="{Binding NewName}" PlaceholderText="{l:T 'new item name'}" AutomationProperties.Name="{l:T 'New item name'}" />
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+          <Button Classes="btn ghost" Command="{Binding ImportCommand}" Content="{l:T 'Import folder…'}" />
+          <Button Classes="btn" Command="{Binding CreateCommand}" Content="{l:T 'Create'}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+    </Grid>
+    <Grid Grid.Row="2" Grid.Column="2" RowDefinitions="Auto,3*,Auto,2*,Auto">
+      <StackPanel Margin="0,0,0,6" Spacing="6">
+        <ContentControl Content="{Binding Selected}" VerticalAlignment="Center">
+          <ContentControl.ContentTemplate>
+            <DataTemplate x:DataType="vm:ResourceRow">
+              <TextBlock Classes="muted caption" Text="{Binding Path}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+            </DataTemplate>
+          </ContentControl.ContentTemplate>
+        </ContentControl>
+        <WrapPanel>
+          <Button Classes="btn ghost" Command="{Binding ToggleProjectCommand}" Content="{Binding ToggleLabel}" Margin="0,0,8,4" ToolTip.Tip="{l:T 'Saves the exclusion in the project registry and syncs'}" />
+          <Button Classes="btn ghost" Command="{Binding OpenExternalCommand}" Content="{l:T 'Open in editor'}" Margin="0,0,8,4" />
+          <Button Classes="btn primary" Command="{Binding SaveCommand}" Content="{l:T 'Save and validate'}" Margin="0,0,0,4" />
+        </WrapPanel>
+      </StackPanel>
+      <TextBox Grid.Row="1" Classes="code" MinHeight="72" Text="{Binding Content}" AutomationProperties.Name="{l:T 'File content'}" />
+      <Border Grid.Row="2" Height="8" />
+      <ScrollViewer Grid.Row="3">
+        <StackPanel Spacing="4">
+          <ItemsControl ItemsSource="{Binding Analysis}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:LineItem">
+                <Border Classes="row">
+                  <Grid ColumnDefinitions="110,*" ColumnSpacing="8">
+                    <TextBlock Classes="label" Text="{Binding Primary}" VerticalAlignment="Top" />
+                    <StackPanel Grid.Column="1" Spacing="1">
+                      <SelectableTextBlock Classes="caption" Text="{Binding Secondary}" TextWrapping="Wrap" Classes.attention="{Binding Tone, Converter={x:Static vm:Tones.IsAttention}}" />
+                      <TextBlock Classes="muted caption" Text="{Binding Meta}" TextWrapping="Wrap" IsVisible="{Binding Meta, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Classes="label" Text="{l:T 'Rule diff (installed → current)'}" IsVisible="{Binding HasDiff}" Margin="0,6,0,0" />
+          <SelectableTextBlock Classes="mono" Text="{Binding DiffText}" TextWrapping="Wrap" IsVisible="{Binding HasDiff}" AutomationProperties.Name="{l:T 'Rule diff'}" />
+        </StackPanel>
+      </ScrollViewer>
+      <ItemsControl Grid.Row="4" ItemsSource="{Binding Issues}" MaxHeight="120">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="x:String">
+            <SelectableTextBlock Classes="caption" Text="{Binding}" TextWrapping="Wrap" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </Grid>
+  </Grid>
+</UserControl>

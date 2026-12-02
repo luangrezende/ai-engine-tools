@@ -1,0 +1,14 @@
+{
+  "name": "local-models",
+  "description": "Local models: inference, GPU, RAG and evaluation.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "ai-engineering"
+  ],
+  "rules": [
+    "ai"
+  ],
+  "mcp": []
+}

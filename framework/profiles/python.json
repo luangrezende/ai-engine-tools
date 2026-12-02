@@ -1,0 +1,17 @@
+{
+  "name": "python",
+  "description": "Python: services, scripts, data, tests.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "backend",
+    "quality-assurance",
+    "security"
+  ],
+  "rules": [
+    "python",
+    "testing"
+  ],
+  "mcp": []
+}

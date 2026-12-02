@@ -1,0 +1,118 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+             xmlns:l="using:AIEngineTools.Desktop.Localization"
+             x:Class="AIEngineTools.Desktop.Views.HooksView"
+             x:DataType="vm:HooksViewModel">
+  <Grid ColumnDefinitions="3*,20,2*">
+    <ScrollViewer>
+      <StackPanel Spacing="8">
+        <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Framework hooks'}" /></Border>
+        <ItemsControl ItemsSource="{Binding Rows}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:HookRow">
+              <Border Classes="row" Padding="8,7">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="2">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="{Binding Event}" FontWeight="SemiBold" />
+                    <TextBlock Classes="caption attention" Text="{Binding Kind}" IsVisible="{Binding Critical}" VerticalAlignment="Center" />
+                  </StackPanel>
+                  <TextBlock Grid.Column="1" Classes="muted caption" Text="{Binding Timeout}" ToolTip.Tip="{l:T 'Timeout'}" />
+                  <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Spacing="1">
+                    <TextBlock Classes="mono caption" Text="{Binding Command}" TextWrapping="Wrap" />
+                    <TextBlock Classes="muted caption" Text="{Binding Matcher}" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Border Classes="header" Margin="0,12,0,0"><TextBlock Classes="section" Text="{l:T 'Test the guard'}" /></Border>
+        <TextBlock Classes="muted caption" TextWrapping="Wrap" Text="{l:T 'Runs the real hook in a temporary folder; nothing is executed, only the decision is shown.'}" />
+        <WrapPanel>
+          <ComboBox ItemsSource="{Binding Cases}" SelectedItem="{Binding SelectedCase}" MinWidth="240" Margin="0,0,8,8" AutomationProperties.Name="{l:T 'Test case'}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:SandboxCase">
+                <TextBlock Text="{Binding Name}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <Button Classes="btn" Command="{Binding RunSandboxCommand}" Content="{l:T 'Test'}" Margin="0,0,8,8" />
+        </WrapPanel>
+        <Border Classes="panel" IsVisible="{Binding SandboxResult, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+          <SelectableTextBlock Classes="mono" Text="{Binding SandboxResult}" TextWrapping="Wrap" />
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <ScrollViewer Grid.Column="2">
+      <StackPanel Spacing="8">
+        <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'By project'}" /></Border>
+        <ComboBox ItemsSource="{Binding ProjectOptions}" SelectedItem="{Binding SelectedProject}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:T 'Project'}" />
+        <ItemsControl ItemsSource="{Binding Metrics}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:LineItem">
+              <Border Classes="row">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                  <TextBlock Text="{Binding Primary}" />
+                  <TextBlock Grid.Column="1" Classes="number" Text="{Binding Secondary}" FontWeight="SemiBold" />
+                  <TextBlock Grid.Column="2" Classes="muted caption" Text="{Binding Meta}" VerticalAlignment="Center" />
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" Margin="0,4,0,0">
+          <ToggleSwitch IsChecked="{Binding StopCheck}" AutomationProperties.Name="{l:T 'Require validation before finishing'}" />
+          <TextBlock Grid.Column="1" Classes="caption" VerticalAlignment="Center" TextWrapping="Wrap"
+                     Text="{l:T 'Require a build or test before finishing when code was edited'}" />
+          <Button Grid.Column="2" Classes="btn" Command="{Binding SaveStopCheckCommand}" Content="{l:T 'Apply'}" />
+        </Grid>
+
+        <Border Classes="header" Margin="0,10,0,0"><TextBlock Classes="section" Text="{l:T 'Project hooks'}" /></Border>
+        <TextBlock Classes="muted" IsVisible="{Binding !HasProjectHooks}" Text="{l:T 'None. Use the form below to add one.'}" TextWrapping="Wrap" />
+        <ListBox Classes="table" ItemsSource="{Binding ProjectHooks}" SelectedItem="{Binding SelectedProjectHook}" IsVisible="{Binding HasProjectHooks}" AutomationProperties.Name="{l:T 'Project hooks'}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:ProjectHookRow">
+              <Border Classes="row" Padding="8,7">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="2">
+                  <TextBlock Text="{Binding Event}" FontWeight="SemiBold" />
+                  <TextBlock Grid.Column="1" Classes="muted caption" Text="{Binding Timeout}" />
+                  <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Spacing="1">
+                    <TextBlock Classes="mono caption" Text="{Binding Command}" TextWrapping="Wrap" />
+                    <TextBlock Classes="muted caption" Text="{Binding Matcher}" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock Classes="label" Text="{l:T 'Event · tools · timeout (s)'}" Margin="0,6,0,0" />
+        <Grid ColumnDefinitions="Auto,*,80" ColumnSpacing="8">
+          <ComboBox ItemsSource="{Binding Events}" SelectedItem="{Binding HookEvent}" MinWidth="150" AutomationProperties.Name="{l:T 'Hook event'}" />
+          <TextBox Grid.Column="1" Classes="field" Text="{Binding HookMatcher}" PlaceholderText="{l:T 'e.g. Bash|Edit (empty = all)'}" AutomationProperties.Name="{l:T 'Hook tools'}" />
+          <TextBox Grid.Column="2" Classes="field" Text="{Binding HookTimeout}" PlaceholderText="10" AutomationProperties.Name="{l:T 'Timeout in seconds'}" />
+        </Grid>
+        <TextBox Classes="field" Text="{Binding HookCommand}" PlaceholderText="{l:T 'command (e.g. node .claude/hooks/format.mjs)'}" AutomationProperties.Name="{l:T 'Hook command'}" />
+        <WrapPanel>
+          <Button Classes="btn primary" Command="{Binding SaveHookCommand}" Content="{l:T 'Save'}" Margin="0,0,8,8" />
+          <Button Classes="btn" Command="{Binding NewHookCommand}" Content="{l:T 'Clear'}" Margin="0,0,8,8" />
+          <Button Classes="btn ghost" Command="{Binding RemoveHookCommand}" Content="{l:T 'Remove selected'}" Margin="0,0,8,8" IsVisible="{Binding SelectedProjectHook, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </WrapPanel>
+        <Border Classes="panel" IsVisible="{Binding Confirming}">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="attention" Text="{Binding ConfirmMessage}" TextWrapping="Wrap" />
+            <WrapPanel>
+              <Button Classes="btn primary" Command="{Binding ConfirmHookCommand}" Content="{l:T 'Confirm'}" Margin="0,0,8,0" AutomationProperties.Name="{l:T 'Confirm hook change'}" />
+              <Button Classes="btn" Command="{Binding CancelHookCommand}" Content="{l:T 'Cancel'}" />
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+        <TextBlock Classes="muted caption" TextWrapping="Wrap" Text="{l:T 'Saving and removing ask for confirmation and back up the project settings.'}" />
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

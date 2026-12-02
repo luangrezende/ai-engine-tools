@@ -1,0 +1,20 @@
+bin/
+# Plugin engines ship as source in bin/ (Claude Code plugin convention), unlike .NET build output.
+!framework/plugins/*/bin/
+obj/
+build-temp/
+artifacts/
+TestResults/
+*.user
+.vs/
+.idea/
+.hub/
+node_modules/
+
+# ai-engine-tools
+.claude/session/
+.claude/worktrees/
+.claude/settings.local.json
+.claude/.ai-engine/
+CLAUDE.local.md
+registry/*.local.json

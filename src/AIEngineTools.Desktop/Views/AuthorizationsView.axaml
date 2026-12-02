@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+             xmlns:l="using:AIEngineTools.Desktop.Localization"
+             x:Class="AIEngineTools.Desktop.Views.AuthorizationsView"
+             x:DataType="vm:AuthorizationsViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="14">
+      <TextBlock Classes="muted" IsVisible="{Binding IsEmpty}" Text="{l:T 'Nothing is waiting for approval.'}" />
+      <Border Classes="header" IsVisible="{Binding HasRequests}"><TextBlock Classes="section" Text="{l:T 'Requests from sessions'}" /></Border>
+      <ItemsControl ItemsSource="{Binding Rows}" IsVisible="{Binding HasRequests}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:AuthorizationRow">
+            <Border Classes="row">
+              <Grid ColumnDefinitions="100,*,Auto" ColumnSpacing="12">
+                <TextBlock Classes="mono" Text="{Binding Id}" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1" Spacing="1">
+                  <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
+                  <TextBlock Classes="muted caption" Text="{Binding Project}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Spacing="1">
+                  <TextBlock Classes="caption" Text="{Binding Status}" HorizontalAlignment="Right" Classes.attention="{Binding Tone, Converter={x:Static vm:Tones.IsAttention}}" />
+                  <TextBlock Classes="muted caption" Text="{Binding Created}" HorizontalAlignment="Right" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Border Classes="header" IsVisible="{Binding HasAuditAuthorizations}"><TextBlock Classes="section" Text="{l:T 'Audit findings that need approval'}" /></Border>
+      <ItemsControl ItemsSource="{Binding AuditAuthorizations}" IsVisible="{Binding HasAuditAuthorizations}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:FindingRow">
+            <Border Classes="row">
+              <Grid ColumnDefinitions="64,140,*" ColumnSpacing="10">
+                <TextBlock Text="{Binding Priority}" Classes.p1="{Binding Priority, Converter={x:Static vm:Tones.IsP1}}" />
+                <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Category}" />
+                <StackPanel Grid.Column="2" Spacing="1">
+                  <TextBlock Text="{Binding Title}" TextWrapping="Wrap" />
+                  <TextBlock Classes="muted caption" Text="{Binding Evidence}" TextWrapping="Wrap" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

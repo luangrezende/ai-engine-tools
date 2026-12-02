@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+             xmlns:l="using:AIEngineTools.Desktop.Localization"
+             x:Class="AIEngineTools.Desktop.Views.McpView"
+             x:DataType="vm:McpViewModel">
+  <Grid ColumnDefinitions="3*,20,2*">
+    <Grid RowDefinitions="Auto,*">
+      <Border Classes="header" Padding="8,0,8,6">
+        <Grid ColumnDefinitions="*,110,110,70">
+          <TextBlock Classes="label" Text="{l:T 'Server'}" />
+          <TextBlock Grid.Column="1" Classes="label" Text="{l:T 'Status'}" />
+          <TextBlock Grid.Column="2" Classes="label" Text="{l:T 'Version'}" />
+          <TextBlock Grid.Column="3" Classes="label" Text="{l:T 'Risk'}" />
+        </Grid>
+      </Border>
+      <ListBox Grid.Row="1" Classes="table" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" AutomationProperties.Name="{l:T 'MCP catalog'}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:McpRow">
+            <Border Classes="row">
+              <Grid ColumnDefinitions="*,110,110,70">
+                <StackPanel Spacing="1">
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                  <TextBlock Classes="muted caption" Text="{Binding Purpose}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Status}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" Classes="caption mono" Text="{Binding Version}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="3" Classes="caption" Text="{Binding Risk}" VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Grid>
+    <ScrollViewer Grid.Column="2">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="muted" Text="{l:T 'Select a server.'}" IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNull}}" />
+        <ContentControl Content="{Binding Selected}">
+          <ContentControl.ContentTemplate>
+            <DataTemplate x:DataType="vm:McpRow">
+              <StackPanel Spacing="10">
+                <Border Classes="header"><TextBlock Classes="section" Text="{Binding Name}" /></Border>
+                <TextBlock Classes="label" Text="{l:T 'Source'}" />
+                <SelectableTextBlock Classes="mono" Text="{Binding Source}" TextWrapping="Wrap" />
+                <TextBlock Classes="label" Text="{l:T 'Profiles'}" />
+                <TextBlock Text="{Binding Profiles}" TextWrapping="Wrap" />
+                <TextBlock Classes="label" Text="{l:T 'License · transport'}" />
+                <TextBlock><Run Text="{Binding License}" /><Run Text=" · " /><Run Text="{Binding Transport}" /></TextBlock>
+                <TextBlock Classes="label" Text="{l:T 'Security'}" />
+                <TextBlock Text="{Binding Notes}" TextWrapping="Wrap" />
+              </StackPanel>
+            </DataTemplate>
+          </ContentControl.ContentTemplate>
+        </ContentControl>
+        <WrapPanel>
+          <Button Classes="btn" Command="{Binding TestCommand}" Content="{l:T 'Test connection'}" Margin="0,0,8,8" />
+          <Button Classes="btn" Command="{Binding ValidateCommand}" Content="{l:T 'Validate catalog'}" Margin="0,0,8,8" />
+        </WrapPanel>
+        <Border Classes="header" Margin="0,8,0,0"><TextBlock Classes="section" Text="{l:T 'Credentials'}" /></Border>
+        <TextBlock Classes="muted caption" TextWrapping="Wrap" Text="{l:T 'Stored encrypted (DPAPI); the value is never shown.'}" />
+        <TextBox Classes="field" Text="{Binding SecretName}" PlaceholderText="{l:T 'name (e.g. GITHUB_PAT)'}" AutomationProperties.Name="{l:T 'Credential name'}" />
+        <TextBox Classes="field" Text="{Binding SecretValue}" PasswordChar="•" PlaceholderText="{l:T 'value'}" AutomationProperties.Name="{l:T 'Credential value'}" />
+        <Button Classes="btn primary" Command="{Binding SaveSecretCommand}" Content="{l:T 'Save credential'}" HorizontalAlignment="Left" />
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

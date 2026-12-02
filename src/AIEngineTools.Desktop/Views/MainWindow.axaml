@@ -1,0 +1,122 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+        xmlns:views="using:AIEngineTools.Desktop.Views"
+        xmlns:l="using:AIEngineTools.Desktop.Localization"
+        x:Class="AIEngineTools.Desktop.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="AI Engine Tools"
+        Width="1280" Height="820" MinWidth="900" MinHeight="580"
+        WindowStartupLocation="CenterScreen">
+  <Window.Styles>
+    <Style Selector="ListBox.nav ListBoxItem" x:DataType="vm:NavItem">
+      <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+    </Style>
+  </Window.Styles>
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:OverviewViewModel"><views:OverviewView /></DataTemplate>
+    <DataTemplate DataType="vm:ProjectsViewModel"><views:ProjectsView /></DataTemplate>
+    <DataTemplate DataType="vm:AuditsViewModel"><views:AuditsView /></DataTemplate>
+    <DataTemplate DataType="vm:PendingViewModel"><views:PendingView /></DataTemplate>
+    <DataTemplate DataType="vm:AuthorizationsViewModel"><views:AuthorizationsView /></DataTemplate>
+    <DataTemplate DataType="vm:FrameworkViewModel"><views:FrameworkView /></DataTemplate>
+    <DataTemplate DataType="vm:ResourcesViewModel"><views:ResourcesView /></DataTemplate>
+    <DataTemplate DataType="vm:McpViewModel"><views:McpView /></DataTemplate>
+    <DataTemplate DataType="vm:HooksViewModel"><views:HooksView /></DataTemplate>
+    <DataTemplate DataType="vm:MemoryViewModel"><views:MemoryView /></DataTemplate>
+    <DataTemplate DataType="vm:UsageViewModel"><views:UsageView /></DataTemplate>
+    <DataTemplate DataType="vm:ActivitiesViewModel"><views:ActivitiesView /></DataTemplate>
+    <DataTemplate DataType="vm:SettingsViewModel"><views:SettingsView /></DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid ColumnDefinitions="220,*">
+    <Border Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource SectionDividerBrush}" BorderThickness="0,0,1,0">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="10" Margin="20,18,12,14">
+          <Path Classes="icon" Data="{StaticResource EngineIcon}" Stroke="{DynamicResource AccentBrush}" />
+          <TextBlock Text="AI Engine Tools" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="8,0,8,12" Spacing="8">
+            <ListBox Classes="nav" ItemsSource="{Binding MainNav}" SelectedItem="{Binding SelectedMain}" AutomationProperties.Name="{l:T 'Main menu'}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:NavItem">
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Path Classes="icon" Data="{Binding Icon}" />
+                    <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <Border Height="1" Margin="12,0" Background="{DynamicResource SectionDividerBrush}" />
+            <ListBox Classes="nav" ItemsSource="{Binding ToolsNav}" SelectedItem="{Binding SelectedTools}" AutomationProperties.Name="{l:T 'Tools menu'}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:NavItem">
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Path Classes="icon" Data="{Binding Icon}" />
+                    <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </StackPanel>
+        </ScrollViewer>
+        <Border Grid.Row="2" BorderBrush="{DynamicResource SectionDividerBrush}" BorderThickness="0,1,0,0">
+          <StackPanel Margin="8,8,8,12" Spacing="6">
+            <ListBox Classes="nav" ItemsSource="{Binding BottomNav}" SelectedItem="{Binding SelectedBottom}" AutomationProperties.Name="{l:T 'Settings'}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:NavItem">
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Path Classes="icon" Data="{Binding Icon}" />
+                    <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Margin="14,2,0,0" ToolTip.Tip="{Binding WorkerStatus}">
+              <Rectangle Classes="dot" VerticalAlignment="Center" Classes.success="{Binding WorkerOk}" Classes.attention="{Binding !WorkerOk}" />
+              <TextBlock Grid.Column="1" Classes="muted caption" Text="{Binding WorkerStatus}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+              <Button Grid.Column="2" Classes="btn ghost icononly" MinHeight="28" MinWidth="28" Command="{Binding RefreshWorkerCommand}"
+                      ToolTip.Tip="{l:T 'Check worker'}" AutomationProperties.Name="{l:T 'Check worker'}">
+                <Path Classes="icon" Data="{StaticResource SyncIcon}" />
+              </Button>
+            </Grid>
+            <TextBlock Classes="muted caption" Margin="14,0,0,0" Text="{Binding Version}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- Title comes from the menu page; busy, error, notice and refresh follow the open tab (Active). -->
+    <ContentControl Grid.Column="1" Content="{Binding CurrentPage}">
+      <ContentControl.ContentTemplate>
+        <DataTemplate x:DataType="vm:PageViewModel">
+          <Grid RowDefinitions="Auto,Auto,*">
+            <Grid Margin="32,22,24,12" ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <TextBlock Classes="h1" Text="{Binding Title}" />
+                <TextBlock Classes="muted" Text="{Binding Subtitle}" IsVisible="{Binding HasSubtitle}" MaxWidth="820" HorizontalAlignment="Left" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+                <Arc Classes="spinner" IsVisible="{Binding Active.IsBusy}" />
+                <Button Classes="btn ghost icononly" Command="{Binding Active.RefreshCommand}"
+                        ToolTip.Tip="{l:T 'Refresh'}" AutomationProperties.Name="{l:T 'Refresh'}" HotKey="F5">
+                  <Path Classes="icon" Data="{StaticResource SyncIcon}" />
+                </Button>
+              </StackPanel>
+            </Grid>
+            <StackPanel Grid.Row="1" Margin="32,0,32,8" Spacing="6">
+              <Border Classes="alert" IsVisible="{Binding Active.Error, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <SelectableTextBlock Classes="error" Text="{Binding Active.Error}" TextWrapping="Wrap" />
+              </Border>
+              <Border Classes="infobar" IsVisible="{Binding Active.Notice, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <SelectableTextBlock Text="{Binding Active.Notice}" TextWrapping="Wrap" />
+              </Border>
+            </StackPanel>
+            <ContentControl Grid.Row="2" Content="{Binding}" Margin="32,4,16,20" />
+          </Grid>
+        </DataTemplate>
+      </ContentControl.ContentTemplate>
+    </ContentControl>
+  </Grid>
+</Window>

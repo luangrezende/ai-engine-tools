@@ -1,0 +1,7 @@
+{
+  "command": "cmd",
+  "args": [
+    "/c",
+    "%LOCALAPPDATA%\\discord-mcp\\start.cmd"
+  ]
+}

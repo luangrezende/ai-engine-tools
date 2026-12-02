@@ -1,0 +1,5 @@
+{
+  "type": "http",
+  "url": "https://api.githubcopilot.com/mcp/readonly",
+  "headersHelper": "aet mcp headers github"
+}

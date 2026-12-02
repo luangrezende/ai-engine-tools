@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+             xmlns:l="using:AIEngineTools.Desktop.Localization"
+             x:Class="AIEngineTools.Desktop.Views.MemoryView"
+             x:DataType="vm:MemoryViewModel">
+  <Grid RowDefinitions="Auto,*" ColumnDefinitions="2*,20,3*">
+    <TextBox Classes="field" Text="{Binding Search}" PlaceholderText="{l:T 'Search by name, scope or description'}" Margin="0,0,0,10" AutomationProperties.Name="{l:T 'Search memory'}" />
+    <ListBox Grid.Row="1" Classes="table" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" AutomationProperties.Name="{l:T 'Memories'}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:MemoryRow">
+          <Border Classes="row">
+            <StackPanel Spacing="1">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="1" Classes="muted caption" Text="{Binding Tokens}" />
+              </Grid>
+              <TextBlock Classes="muted caption" Text="{Binding Scope}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Classes="caption" Text="{Binding Description}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Classes="attention caption" Text="{Binding Flags}" />
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <Grid Grid.Row="1" Grid.Column="2" RowDefinitions="Auto,*">
+      <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
+        <ContentControl Content="{Binding Selected}" VerticalAlignment="Center">
+          <ContentControl.ContentTemplate>
+            <DataTemplate x:DataType="vm:MemoryRow">
+              <TextBlock Classes="muted caption" Text="{Binding Path}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+            </DataTemplate>
+          </ContentControl.ContentTemplate>
+        </ContentControl>
+        <Button Grid.Column="1" Classes="btn primary" Command="{Binding SaveCommand}" Content="{l:T 'Save'}" />
+      </Grid>
+      <TextBox Grid.Row="1" Classes="code" Text="{Binding Content}" TextWrapping="Wrap" AutomationProperties.Name="{l:T 'Memory content'}" />
+    </Grid>
+  </Grid>
+</UserControl>

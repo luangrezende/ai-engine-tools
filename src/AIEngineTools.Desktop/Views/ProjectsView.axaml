@@ -1,0 +1,135 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+             xmlns:l="using:AIEngineTools.Desktop.Localization"
+             x:Class="AIEngineTools.Desktop.Views.ProjectsView"
+             x:DataType="vm:ProjectsViewModel">
+  <UserControl.Resources>
+    <DataTemplate x:Key="Fact" x:DataType="vm:LineItem">
+      <Border Classes="row">
+        <Grid ColumnDefinitions="120,*" ColumnSpacing="10">
+          <TextBlock Classes="label" Text="{Binding Primary}" VerticalAlignment="Top" />
+          <StackPanel Grid.Column="1" Spacing="1">
+            <SelectableTextBlock Text="{Binding Secondary}" TextWrapping="Wrap" Classes.attention="{Binding Tone, Converter={x:Static vm:Tones.IsAttention}}" />
+            <TextBlock Classes="muted caption" Text="{Binding Meta}" TextWrapping="Wrap" IsVisible="{Binding Meta, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+  <Grid RowDefinitions="Auto,*" ColumnDefinitions="3*,20,2*">
+    <WrapPanel Grid.ColumnSpan="3" Margin="0,0,0,8">
+      <Button Classes="btn primary" Command="{Binding AddCommand}" AutomationProperties.Name="{l:T 'Add project'}" Margin="0,0,8,8">
+        <StackPanel><Path Classes="icon" Data="{StaticResource PlusIcon}" /><TextBlock Text="{l:T 'Add folder'}" /></StackPanel>
+      </Button>
+      <ComboBox ItemsSource="{Binding Confidentialities}" SelectedItem="{Binding NewConfidentiality}" MinWidth="130" ToolTip.Tip="{l:T 'Confidentiality of the project to add (professional stays in the local registry only)'}" AutomationProperties.Name="{l:T 'Confidentiality'}" Margin="0,0,8,8" />
+      <Button Classes="btn" Command="{Binding DiscoverCommand}" Content="{l:T 'Find repositories…'}" Margin="0,0,8,8" ToolTip.Tip="{l:T 'Lists the Git repositories in a folder without adding them'}" />
+    </WrapPanel>
+
+    <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto">
+      <Border Classes="header" Padding="8,0,8,6">
+        <Grid ColumnDefinitions="3*,2*,70,90" ColumnSpacing="12">
+          <TextBlock Classes="label" Text="{l:T 'Project'}" />
+          <TextBlock Grid.Column="1" Classes="label" Text="{l:T 'Version'}" TextTrimming="CharacterEllipsis" />
+          <TextBlock Grid.Column="2" Classes="label" Text="{l:T 'Health'}" />
+          <TextBlock Grid.Column="3" Classes="label" Text="{l:T 'Pending'}" />
+        </Grid>
+      </Border>
+      <TextBlock Grid.Row="1" Classes="muted" Margin="8,10" VerticalAlignment="Top" IsVisible="{Binding IsEmpty}" Text="{l:T 'No projects yet. Use Add folder.'}" TextWrapping="Wrap" />
+      <ListBox Grid.Row="1" Classes="table" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" AutomationProperties.Name="{l:T 'Registered projects'}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:ProjectRow">
+            <Border Classes="row">
+              <Grid ColumnDefinitions="3*,2*,70,90" ColumnSpacing="12">
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Path}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Sync}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           Classes.attention="{Binding Tone, Converter={x:Static vm:Tones.IsAttention}}" />
+                <TextBlock Grid.Column="2" Classes="caption" Text="{Binding Health}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="3" Classes="caption" Text="{Binding Pending}" VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <StackPanel Grid.Row="2" Spacing="6" Margin="0,12,0,0">
+        <ItemsControl ItemsSource="{Binding Discovered}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:LineItem">
+              <Border Classes="row">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                  <TextBlock Text="{Binding Primary}" />
+                  <TextBlock Grid.Column="1" Classes="muted caption" Text="{Binding Meta}" />
+                  <TextBlock Grid.Column="2" Classes="caption" Text="{Binding Secondary}" Classes.success="{Binding Tone, Converter={x:Static vm:Tones.IsSuccess}}" />
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Grid>
+
+    <ScrollViewer Grid.Row="1" Grid.Column="2" IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <StackPanel Spacing="14">
+        <ContentControl Content="{Binding Selected}">
+          <ContentControl.ContentTemplate>
+            <DataTemplate x:DataType="vm:ProjectRow">
+              <StackPanel Spacing="2">
+                <TextBlock Classes="section" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Classes="muted caption" Text="{Binding Path}" TextTrimming="PrefixCharacterEllipsis" ToolTip.Tip="{Binding Path}" />
+              </StackPanel>
+            </DataTemplate>
+          </ContentControl.ContentTemplate>
+        </ContentControl>
+        <WrapPanel>
+          <Button Classes="btn" Command="{Binding SyncCommand}" Content="{l:T 'Sync'}" Margin="0,0,8,8" />
+          <Button Classes="btn" Command="{Binding AuditCommand}" Content="{l:T 'Audit'}" Margin="0,0,8,8" />
+          <Button Classes="btn" Command="{Binding OpenClaudeCommand}" Content="{l:T 'Open in Claude Code'}" Margin="0,0,8,8" />
+          <Button Classes="btn" Command="{Binding OpenEditorCommand}" Content="{l:T 'Open in IDE'}" Margin="0,0,8,8" />
+          <Button Classes="btn" Command="{Binding OpenFolderCommand}" Content="{l:T 'Open folder'}" Margin="0,0,8,8" />
+          <Button Classes="btn ghost" Command="{Binding ToggleCommand}" Content="{Binding ToggleLabel}" Margin="0,0,8,8" />
+        </WrapPanel>
+        <ItemsControl ItemsSource="{Binding Detail}" ItemTemplate="{StaticResource Fact}" />
+
+        <StackPanel Spacing="6" IsVisible="{Binding HasDependencies}">
+          <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Dependencies with issues'}" /></Border>
+          <ItemsControl ItemsSource="{Binding Dependencies}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:LineItem">
+                <Border Classes="row">
+                  <StackPanel Spacing="1">
+                    <TextBlock Text="{Binding Primary}" TextWrapping="Wrap" Classes.attention="{Binding Tone, Converter={x:Static vm:Tones.IsAttention}}" />
+                    <TextBlock Classes="muted caption" Text="{Binding Meta}" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
+        <StackPanel Spacing="6" IsVisible="{Binding HasProjectMetrics}">
+          <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Session usage'}" /></Border>
+          <ItemsControl ItemsSource="{Binding ProjectMetricItems}" ItemTemplate="{StaticResource Fact}" />
+        </StackPanel>
+
+        <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Configuration'}" /></Border>
+        <StackPanel Spacing="8">
+          <TextBlock Classes="label" Text="{l:T 'Profiles (comma-separated)'}" />
+          <TextBox Classes="field" Text="{Binding EditProfiles}" AutomationProperties.Name="{l:T 'Profiles'}" />
+          <Grid ColumnDefinitions="*,12,*">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="label" Text="{l:T 'Channel'}" />
+              <ComboBox ItemsSource="{Binding Channels}" SelectedItem="{Binding EditChannel}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:T 'Channel'}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="4">
+              <TextBlock Classes="label" Text="{l:T 'Auto-fix'}" />
+              <ComboBox ItemsSource="{Binding AutoFixOptions}" SelectedItem="{Binding EditAutoFix}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:T 'Auto-fix'}" />
+            </StackPanel>
+          </Grid>
+          <TextBlock Classes="label" Text="{l:T 'Test command (required for auto-fix)'}" />
+          <TextBox Classes="field" Text="{Binding EditTest}" PlaceholderText="{l:T 'e.g. dotnet test'}" AutomationProperties.Name="{l:T 'Test command'}" />
+          <Button Classes="btn primary" Command="{Binding SaveCommand}" Content="{l:T 'Save'}" HorizontalAlignment="Left" />
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

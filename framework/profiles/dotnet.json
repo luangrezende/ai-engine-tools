@@ -1,0 +1,21 @@
+{
+  "name": "dotnet",
+  "description": ".NET/C#: ASP.NET Core, EF Core, workers, xUnit.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "backend",
+    "quality-assurance",
+    "security",
+    "database"
+  ],
+  "rules": [
+    "dotnet",
+    "testing",
+    "sql"
+  ],
+  "mcp": [
+    "microsoft-learn"
+  ]
+}

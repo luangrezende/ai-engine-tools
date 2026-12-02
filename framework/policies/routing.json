@@ -1,0 +1,667 @@
+{
+  "$comment": "Routing by intent: the main session decides on its own; a specialist only when it adds value. Empty agents = no delegation. Match keywords are Portuguese and English because users write in either.",
+  "routes": [
+    {
+      "id": "trivial",
+      "match": [
+        "typo",
+        "renomear",
+        "texto",
+        "comentário",
+        "formatação",
+        "ajuste simples",
+        "rename",
+        "comment",
+        "formatting",
+        "simple tweak"
+      ],
+      "mode": "quick",
+      "agents": [],
+      "skills": []
+    },
+    {
+      "id": "bug",
+      "match": [
+        "bug",
+        "erro",
+        "falha",
+        "exception",
+        "teste falhando",
+        "quebrou",
+        "error",
+        "failure",
+        "failing test",
+        "broke",
+        "broken",
+        "crash",
+        "stack trace"
+      ],
+      "mode": "auto",
+      "agents": [
+        "debugger"
+      ],
+      "skills": [
+        "engineering-practices",
+        "deep"
+      ],
+      "when": "cause not obvious after reading the error"
+    },
+    {
+      "id": "dotnet",
+      "match": [
+        "c#",
+        ".net",
+        "asp.net",
+        "ef core",
+        "entity framework",
+        "worker",
+        "csproj"
+      ],
+      "mode": "auto",
+      "agents": [
+        "dotnet-specialist"
+      ],
+      "skills": [
+        "dotnet"
+      ]
+    },
+    {
+      "id": "go",
+      "match": [
+        "golang",
+        "go.mod",
+        "goroutine"
+      ],
+      "mode": "auto",
+      "agents": [
+        "go-specialist"
+      ],
+      "skills": [
+        "go-services"
+      ]
+    },
+    {
+      "id": "python",
+      "match": [
+        "python",
+        "pyproject",
+        "pytest",
+        "fastapi",
+        "django",
+        "uv.lock"
+      ],
+      "mode": "auto",
+      "agents": [],
+      "skills": [
+        "python-services"
+      ]
+    },
+    {
+      "id": "node",
+      "match": [
+        "node",
+        "express",
+        "fastify",
+        "nestjs"
+      ],
+      "mode": "auto",
+      "agents": [
+        "nodejs-specialist"
+      ],
+      "skills": [
+        "node-services"
+      ]
+    },
+    {
+      "id": "react",
+      "match": [
+        "react",
+        "next",
+        "app router",
+        "server component",
+        "hidratação",
+        "hydration"
+      ],
+      "mode": "auto",
+      "agents": [
+        "react-nextjs-specialist"
+      ],
+      "skills": [
+        "react-nextjs"
+      ]
+    },
+    {
+      "id": "angular",
+      "match": [
+        "angular",
+        "signals",
+        "rxjs"
+      ],
+      "mode": "auto",
+      "agents": [
+        "angular-specialist"
+      ],
+      "skills": [
+        "angular"
+      ]
+    },
+    {
+      "id": "desktop",
+      "match": [
+        "avalonia",
+        "wpf",
+        "winui",
+        "bandeja",
+        "desktop",
+        "mvvm",
+        "tray"
+      ],
+      "mode": "auto",
+      "agents": [
+        "windows-desktop-specialist"
+      ],
+      "skills": [
+        "desktop-apps"
+      ]
+    },
+    {
+      "id": "api",
+      "match": [
+        "endpoint",
+        "contrato",
+        "webhook",
+        "integração",
+        "api pública",
+        "contract",
+        "integration",
+        "public api"
+      ],
+      "mode": "auto",
+      "agents": [
+        "api-architect"
+      ],
+      "skills": [
+        "api-design"
+      ]
+    },
+    {
+      "id": "distributed",
+      "match": [
+        "kafka",
+        "rabbitmq",
+        "sqs",
+        "fila",
+        "evento",
+        "outbox",
+        "saga",
+        "queue",
+        "event"
+      ],
+      "mode": "deep",
+      "agents": [
+        "distributed-systems-specialist"
+      ],
+      "skills": [
+        "distributed-systems"
+      ]
+    },
+    {
+      "id": "performance",
+      "match": [
+        "lento",
+        "performance",
+        "latência",
+        "memória",
+        "cpu",
+        "gc",
+        "slow",
+        "latency",
+        "memory"
+      ],
+      "mode": "deep",
+      "agents": [
+        "performance-engineer"
+      ],
+      "skills": [
+        "perf-check"
+      ]
+    },
+    {
+      "id": "web-performance",
+      "match": [
+        "core web vitals",
+        "lcp",
+        "inp",
+        "cls",
+        "bundle"
+      ],
+      "mode": "deep",
+      "agents": [
+        "frontend-performance-engineer"
+      ],
+      "skills": [
+        "react-nextjs",
+        "perf-check"
+      ]
+    },
+    {
+      "id": "ui",
+      "match": [
+        "tela",
+        "layout",
+        "redesenho",
+        "design system",
+        "componente visual",
+        "screen",
+        "redesign",
+        "visual component"
+      ],
+      "mode": "auto",
+      "agents": [
+        "ui-designer",
+        "accessibility-reviewer"
+      ],
+      "skills": [
+        "ui-design",
+        "accessibility-wcag",
+        "ux-review"
+      ]
+    },
+    {
+      "id": "ux",
+      "match": [
+        "confuso",
+        "usabilidade",
+        "onboarding",
+        "fluxo",
+        "desistência",
+        "confusing",
+        "usability",
+        "flow",
+        "drop-off"
+      ],
+      "mode": "auto",
+      "agents": [
+        "ux-researcher"
+      ],
+      "skills": [
+        "ux-heuristics",
+        "ux-review"
+      ]
+    },
+    {
+      "id": "visual-qa",
+      "match": [
+        "screenshot",
+        "auditoria visual",
+        "regressão visual",
+        "visual audit",
+        "visual regression"
+      ],
+      "mode": "audit",
+      "agents": [
+        "visual-qa"
+      ],
+      "skills": [
+        "visual-audit"
+      ]
+    },
+    {
+      "id": "database",
+      "match": [
+        "migration",
+        "schema",
+        "índice",
+        "consulta lenta",
+        "deadlock",
+        "n+1",
+        "index",
+        "slow query"
+      ],
+      "mode": "auto",
+      "agents": [
+        "postgresql-specialist",
+        "data-migration-reviewer"
+      ],
+      "skills": [
+        "postgresql",
+        "migration-safety",
+        "query-performance"
+      ]
+    },
+    {
+      "id": "tests",
+      "match": [
+        "teste",
+        "cobertura",
+        "e2e",
+        "playwright",
+        "flaky",
+        "test",
+        "tests",
+        "coverage"
+      ],
+      "mode": "auto",
+      "agents": [
+        "qa-engineer",
+        "e2e-test-specialist"
+      ],
+      "skills": [
+        "test-strategy",
+        "playwright-e2e",
+        "qa"
+      ]
+    },
+    {
+      "id": "security",
+      "match": [
+        "autenticação",
+        "autorização",
+        "permissão",
+        "tenant",
+        "segredo",
+        "jwt",
+        "oauth",
+        "upload",
+        "authentication",
+        "authorization",
+        "permission",
+        "secret"
+      ],
+      "mode": "deep",
+      "agents": [
+        "security-reviewer"
+      ],
+      "skills": [
+        "secure-coding",
+        "security-check"
+      ]
+    },
+    {
+      "id": "dependencies",
+      "match": [
+        "dependência",
+        "pacote",
+        "cve",
+        "vulnerabilidade",
+        "atualizar versão",
+        "dependency",
+        "package",
+        "vulnerability",
+        "update version",
+        "upgrade"
+      ],
+      "mode": "auto",
+      "agents": [
+        "dependency-auditor"
+      ],
+      "skills": [
+        "secure-coding",
+        "dependency-update",
+        "security-check"
+      ]
+    },
+    {
+      "id": "devops",
+      "match": [
+        "docker",
+        "pipeline",
+        "ci",
+        "deploy",
+        "kubernetes",
+        "terraform"
+      ],
+      "mode": "auto",
+      "agents": [
+        "devops-engineer"
+      ],
+      "skills": [
+        "containers-ci",
+        "cloud-delivery"
+      ]
+    },
+    {
+      "id": "observability",
+      "match": [
+        "log",
+        "métrica",
+        "tracing",
+        "alerta",
+        "health check",
+        "metric",
+        "metrics",
+        "alert"
+      ],
+      "mode": "auto",
+      "agents": [
+        "observability-specialist"
+      ],
+      "skills": [
+        "observability"
+      ]
+    },
+    {
+      "id": "ai",
+      "match": [
+        "llm",
+        "prompt",
+        "tool calling",
+        "mcp",
+        "structured output"
+      ],
+      "mode": "auto",
+      "agents": [
+        "ai-engineer"
+      ],
+      "skills": [
+        "llm-apps"
+      ]
+    },
+    {
+      "id": "rag",
+      "match": [
+        "rag",
+        "embedding",
+        "chunk",
+        "rerank",
+        "busca vetorial"
+      ],
+      "mode": "deep",
+      "agents": [
+        "rag-specialist"
+      ],
+      "skills": [
+        "rag"
+      ]
+    },
+    {
+      "id": "local-model",
+      "match": [
+        "ollama",
+        "vram",
+        "quantização",
+        "gpu",
+        "modelo local",
+        "quantization",
+        "local model"
+      ],
+      "mode": "auto",
+      "agents": [
+        "local-model-specialist"
+      ],
+      "skills": [
+        "local-inference"
+      ]
+    },
+    {
+      "id": "product",
+      "match": [
+        "mvp",
+        "billing",
+        "assinatura",
+        "funil",
+        "retenção",
+        "pricing",
+        "subscription",
+        "funnel",
+        "retention"
+      ],
+      "mode": "auto",
+      "agents": [
+        "product-engineer"
+      ],
+      "skills": [
+        "saas-product"
+      ]
+    },
+    {
+      "id": "docs",
+      "match": [
+        "readme",
+        "documentação",
+        "adr",
+        "changelog",
+        "documentation"
+      ],
+      "mode": "quick",
+      "agents": [],
+      "skills": [
+        "readme"
+      ]
+    },
+    {
+      "id": "hub",
+      "match": [
+        "auditoria semanal",
+        "release do framework",
+        "sincronizar projetos",
+        "health score",
+        "weekly audit",
+        "framework release",
+        "sync projects"
+      ],
+      "mode": "auto",
+      "agents": [
+        "project-auditor",
+        "release-manager"
+      ],
+      "skills": [
+        "hub-audit",
+        "hub-release",
+        "hub-sync",
+        "health-score"
+      ]
+    },
+    {
+      "id": "pending",
+      "match": [
+        "pendência",
+        "pendências",
+        "pendente",
+        "backlog",
+        "dívida técnica",
+        "pending",
+        "pending item",
+        "pending items",
+        "technical debt",
+        "tech debt"
+      ],
+      "mode": "auto",
+      "agents": [],
+      "skills": [
+        "resolve-pending",
+        "tech-debt"
+      ]
+    },
+    {
+      "id": "audit",
+      "match": [
+        "auditar",
+        "auditoria",
+        "avaliar o projeto",
+        "revisar o projeto",
+        "audit",
+        "audit the project",
+        "review the project"
+      ],
+      "mode": "audit",
+      "agents": [],
+      "skills": [
+        "audit",
+        "security-check"
+      ]
+    },
+    {
+      "id": "review",
+      "match": [
+        "revisar o diff",
+        "revisão de código",
+        "code review",
+        "pronto para entregar",
+        "review the diff",
+        "ready to ship"
+      ],
+      "mode": "auto",
+      "agents": [],
+      "skills": [
+        "review-diff",
+        "qa"
+      ]
+    },
+    {
+      "id": "framework",
+      "match": [
+        "ai engine",
+        "ai-engine-tools",
+        "framework",
+        "sincronizar",
+        "sync",
+        "plugin"
+      ],
+      "mode": "auto",
+      "agents": [],
+      "skills": [
+        "framework-status",
+        "framework-sync",
+        "framework-doctor"
+      ]
+    },
+    {
+      "id": "external",
+      "match": [
+        "instalar skill",
+        "instalar plugin",
+        "instalar mcp",
+        "skill de terceiro",
+        "plugin externo",
+        "install skill",
+        "install plugin",
+        "install mcp",
+        "third-party skill",
+        "external plugin"
+      ],
+      "mode": "auto",
+      "agents": [],
+      "skills": [
+        "validate-external-skill"
+      ]
+    },
+    {
+      "id": "cost",
+      "match": [
+        "custo de ia",
+        "tokens",
+        "gasto com ia",
+        "modelo mais barato",
+        "ai cost",
+        "ai spend",
+        "cheaper model"
+      ],
+      "mode": "auto",
+      "agents": [],
+      "skills": [
+        "ai-cost-analysis"
+      ]
+    }
+  ]
+}

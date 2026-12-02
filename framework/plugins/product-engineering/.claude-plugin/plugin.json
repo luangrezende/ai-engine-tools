@@ -1,0 +1,11 @@
+{
+  "name": "product-engineering",
+  "version": "1.0.0",
+  "description": "Product, SaaS, conversion and technical documentation.",
+  "author": {
+    "name": "Luan Gomes"
+  },
+  "keywords": [
+    "product"
+  ]
+}

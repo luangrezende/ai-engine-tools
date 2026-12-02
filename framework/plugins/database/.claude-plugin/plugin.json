@@ -1,0 +1,11 @@
+{
+  "name": "database",
+  "version": "1.0.0",
+  "description": "PostgreSQL, SQL Server, SQLite, Redis, migrations and query performance.",
+  "author": {
+    "name": "Luan Gomes"
+  },
+  "keywords": [
+    "database"
+  ]
+}

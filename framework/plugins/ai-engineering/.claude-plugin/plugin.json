@@ -1,0 +1,11 @@
+{
+  "name": "ai-engineering",
+  "version": "1.0.0",
+  "description": "LLM, RAG, agents, local models, evaluation, AI cost and voice.",
+  "author": {
+    "name": "Luan Gomes"
+  },
+  "keywords": [
+    "ai"
+  ]
+}

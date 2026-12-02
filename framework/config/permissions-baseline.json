@@ -1,0 +1,17 @@
+{
+  "$comment": "Merged into each project's .claude/settings.json. deny and ask apply even before the folder is trusted.",
+  "deny": [
+    "Read(./.env)",
+    "Read(./.env.*)",
+    "Read(**/.env)",
+    "Read(**/secrets/**)",
+    "Read(**/*.pem)",
+    "Read(**/*.pfx)",
+    "Read(**/id_rsa*)",
+    "Bash(git push --force*)",
+    "Bash(git push -f*)"
+  ],
+  "ask": [
+    "Bash(git push*)"
+  ]
+}

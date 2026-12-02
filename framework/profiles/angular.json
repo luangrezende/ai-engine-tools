@@ -1,0 +1,21 @@
+{
+  "name": "angular",
+  "description": "Angular + TypeScript.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "frontend",
+    "design",
+    "quality-assurance"
+  ],
+  "rules": [
+    "typescript",
+    "angular",
+    "ui",
+    "testing"
+  ],
+  "mcp": [
+    "playwright"
+  ]
+}

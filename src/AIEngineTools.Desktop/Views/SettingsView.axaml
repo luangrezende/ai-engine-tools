@@ -1,0 +1,160 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+             xmlns:l="using:AIEngineTools.Desktop.Localization"
+             x:Class="AIEngineTools.Desktop.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <Grid ColumnDefinitions="*,28,*">
+    <Grid RowDefinitions="*,Auto">
+      <ScrollViewer>
+        <StackPanel Spacing="10" Margin="0,0,8,12">
+          <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'General'}" /></Border>
+          <Grid ColumnDefinitions="*,12,*">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="label" Text="{l:T 'Default Claude mode'}" />
+              <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:T 'Default mode'}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="4">
+              <TextBlock Classes="label" Text="{l:T 'Framework channel'}" />
+              <ComboBox ItemsSource="{Binding Channels}" SelectedItem="{Binding Channel}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:T 'Default channel'}" />
+            </StackPanel>
+          </Grid>
+          <Grid ColumnDefinitions="*,12,*">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="label" Text="{l:T 'Theme'}" />
+              <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:T 'Theme'}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="4">
+              <TextBlock Classes="label" Text="{l:T 'Language'}" />
+              <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:T 'Language'}" />
+            </StackPanel>
+          </Grid>
+          <CheckBox IsChecked="{Binding Notifications}" Content="{l:T 'Windows notifications'}" />
+          <CheckBox IsChecked="{Binding StartWithWindows}" Content="{l:T 'Start the worker with Windows'}" />
+          <CheckBox IsChecked="{Binding MinimizeToTray}" Content="{l:T 'Closing the window keeps the app in the tray'}" />
+
+          <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Schedule'}" /></Border>
+          <CheckBox IsChecked="{Binding SchedulesPaused}" Content="{l:T 'Pause scheduled tasks (manual ones still run)'}" AutomationProperties.Name="{l:T 'Pause schedule'}" />
+          <TextBox Classes="code" Text="{Binding Schedules}" MinHeight="120" AutomationProperties.Name="{l:T 'Schedule'}" />
+          <TextBlock Classes="muted caption" Text="{l:T 'One per line: name = when. E.g. hourly :05 · daily 09:00 · weekly mon 10:00 · monthly 1 12:00'}" TextWrapping="Wrap" />
+
+          <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'AI audits'}" /></Border>
+          <CheckBox IsChecked="{Binding AiAudits}" Content="{l:T 'Let audits use Claude (claude -p)'}" />
+          <Grid ColumnDefinitions="*,12,*" IsEnabled="{Binding AiAudits}">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="label" Text="{l:T 'Monthly budget (USD)'}" />
+              <NumericUpDown Value="{Binding AiBudget}" Minimum="0" Maximum="1000" Increment="5" AutomationProperties.Name="{l:T 'Monthly budget'}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="4">
+              <TextBlock Classes="label" Text="{l:T 'Billing'}" />
+              <ComboBox ItemsSource="{Binding Billings}" SelectedItem="{Binding Billing}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:T 'Billing type'}" />
+            </StackPanel>
+          </Grid>
+
+          <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Data and backup'}" /></Border>
+          <Grid ColumnDefinitions="*,12,*">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="label" Text="{l:T 'Keep history (days)'}" />
+              <NumericUpDown Value="{Binding Retention}" Minimum="7" Maximum="3650" AutomationProperties.Name="{l:T 'Retention'}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="4">
+              <TextBlock Classes="label" Text="{l:T 'Backups kept'}" />
+              <NumericUpDown Value="{Binding BackupsToKeep}" Minimum="0" Maximum="60" AutomationProperties.Name="{l:T 'Backups kept'}" />
+            </StackPanel>
+          </Grid>
+          <TextBlock Classes="muted caption" Text="{Binding BackupInfo}" TextWrapping="Wrap" />
+          <WrapPanel>
+            <Button Classes="btn" Command="{Binding BackupNowCommand}" Content="{l:T 'Back up now'}" Margin="0,0,8,8" />
+            <Button Classes="btn" Command="{Binding RunMaintenanceCommand}" Content="{l:T 'Clean up now'}" Margin="0,0,8,8" ToolTip.Tip="{l:T 'Deletes what is past retention (keeps the last audit of each project) and writes a backup'}" />
+            <Button Classes="btn ghost" Command="{Binding OpenBackupsCommand}" Content="{l:T 'Backups folder'}" Margin="0,0,8,8" />
+            <Button Classes="btn ghost" Command="{Binding OpenDataFolderCommand}" Content="{l:T 'Data folder'}" Margin="0,0,8,8" />
+          </WrapPanel>
+          <TextBlock Classes="muted caption" TextWrapping="Wrap" Text="{l:T 'To restore, close the app and the worker and run aet restore &lt;file&gt;.'}" />
+
+          <Expander Header="{l:T 'Advanced'}" HorizontalAlignment="Stretch" Margin="0,8,0,0">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="label" Text="{l:T 'Worker limits'}" />
+              <Grid ColumnDefinitions="*,12,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4">
+                <TextBlock Classes="label" Text="{l:T 'Parallel tasks'}" />
+                <TextBlock Grid.Column="2" Classes="label" Text="{l:T 'Max CPU (%)'}" />
+                <NumericUpDown Grid.Row="1" Value="{Binding MaxJobs}" Minimum="1" Maximum="4" AutomationProperties.Name="{l:T 'Parallel tasks'}" />
+                <NumericUpDown Grid.Row="1" Grid.Column="2" Value="{Binding MaxCpu}" Minimum="20" Maximum="100" AutomationProperties.Name="{l:T 'Max CPU'}" />
+                <TextBlock Grid.Row="2" Classes="label" Text="{l:T 'Min free RAM (%)'}" />
+                <TextBlock Grid.Row="2" Grid.Column="2" Classes="label" Text="{l:T 'Max GPU (%)'}" />
+                <NumericUpDown Grid.Row="3" Value="{Binding MinFreeRam}" Minimum="0" Maximum="80" AutomationProperties.Name="{l:T 'Min free RAM'}" />
+                <NumericUpDown Grid.Row="3" Grid.Column="2" Value="{Binding MaxGpu}" Minimum="0" Maximum="100" AutomationProperties.Name="{l:T 'Max GPU'}" />
+              </Grid>
+              <TextBlock Classes="label" Text="{l:T 'Health score weights (category = weight)'}" />
+              <TextBox Classes="code" Text="{Binding HealthWeights}" MinHeight="120" AutomationProperties.Name="{l:T 'Health score weights'}" />
+              <TextBlock Classes="label" Text="{l:T 'Folders to search for repositories (one per line)'}" />
+              <TextBox Classes="code" Text="{Binding DiscoveryRoots}" MinHeight="60" AutomationProperties.Name="{l:T 'Discovery folders'}" />
+            </StackPanel>
+          </Expander>
+        </StackPanel>
+      </ScrollViewer>
+      <Border Grid.Row="1" BorderBrush="{DynamicResource SectionDividerBrush}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+          <Button Classes="btn primary" Command="{Binding SaveCommand}" Content="{l:T 'Save'}" />
+          <TextBlock Grid.Column="1" Classes="muted caption" VerticalAlignment="Center" Text="{l:T 'Schedule and limits apply when the worker restarts.'}" TextWrapping="Wrap" />
+        </Grid>
+      </Border>
+    </Grid>
+
+    <ScrollViewer Grid.Column="2">
+      <StackPanel Spacing="10">
+        <Border Classes="header"><TextBlock Classes="section" Text="{l:T 'Diagnostics'}" /></Border>
+        <ItemsControl ItemsSource="{Binding Doctor}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:LineItem">
+              <Border Classes="row">
+                <Grid ColumnDefinitions="48,140,*" ColumnSpacing="8">
+                  <TextBlock Classes="caption" Text="{Binding Meta}" FontWeight="SemiBold"
+                             Classes.success="{Binding Tone, Converter={x:Static vm:Tones.IsSuccess}}" Classes.attention="{Binding Tone, Converter={x:Static vm:Tones.IsAttention}}" Classes.error="{Binding Tone, Converter={x:Static vm:Tones.IsError}}" />
+                  <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Primary}" />
+                  <TextBlock Grid.Column="2" Classes="muted caption" Text="{Binding Secondary}" TextWrapping="Wrap" />
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Border Classes="header" Margin="0,8,0,0"><TextBlock Classes="section" Text="{l:T 'Framework version'}" /></Border>
+        <TextBlock Classes="caption" Text="{Binding ReleaseInfo}" TextWrapping="Wrap" />
+        <WrapPanel>
+          <Button Classes="btn" Command="{Binding PromoteCommand}" Content="{l:T 'Promote preview to stable'}" Margin="0,0,8,8" />
+          <Button Classes="btn ghost" Command="{Binding RollbackCommand}" Content="{l:T 'Roll back stable'}" Margin="0,0,8,8" ToolTip.Tip="{l:T 'Rolls the stable channel back to the previous version'}" />
+        </WrapPanel>
+
+        <Border Classes="header" Margin="0,8,0,0"><TextBlock Classes="section" Text="{l:T 'Claude Code integration'}" /></Border>
+        <TextBlock Classes="muted caption" TextWrapping="Wrap" Text="{l:T 'Connects the framework to your Claude Code (with a backup). Applies to new sessions.'}" />
+        <WrapPanel>
+          <Button Classes="btn" Command="{Binding PreviewBootstrapCommand}" Content="{l:T 'Preview changes'}" Margin="0,0,8,8" />
+          <Button Classes="btn" Command="{Binding ApplyBootstrapCommand}" Content="{l:T 'Apply'}" Margin="0,0,8,8" />
+        </WrapPanel>
+        <Border Classes="panel" IsVisible="{Binding BootstrapPreview, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+          <SelectableTextBlock Classes="mono" Text="{Binding BootstrapPreview}" TextWrapping="Wrap" />
+        </Border>
+
+        <Border Classes="header" Margin="0,8,0,0"><TextBlock Classes="section" Text="{l:T 'Next runs'}" /></Border>
+        <ItemsControl ItemsSource="{Binding ScheduleRows}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ScheduleRow">
+              <Border Classes="row">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                  <StackPanel Spacing="1">
+                    <TextBlock Text="{Binding Name}" />
+                    <TextBlock Classes="muted caption" Text="{Binding Result}" TextWrapping="Wrap" IsVisible="{Binding Result, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Spacing="1">
+                    <TextBlock Classes="caption" Text="{Binding Next}" HorizontalAlignment="Right" />
+                    <TextBlock Classes="muted caption" Text="{Binding LastRun}" HorizontalAlignment="Right" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

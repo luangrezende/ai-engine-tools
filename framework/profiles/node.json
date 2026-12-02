@@ -1,0 +1,17 @@
+{
+  "name": "node",
+  "description": "Node.js/TypeScript on the server.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "backend",
+    "quality-assurance",
+    "security"
+  ],
+  "rules": [
+    "typescript",
+    "testing"
+  ],
+  "mcp": []
+}

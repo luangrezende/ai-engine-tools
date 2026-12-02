@@ -1,0 +1,11 @@
+{
+  "name": "engineering-core",
+  "version": "1.0.0",
+  "description": "AI Engine Tools core: deterministic guard, single-use APPROVE authorization, checkpoints, local metrics, pending items and framework commands.",
+  "author": {
+    "name": "Luan Gomes"
+  },
+  "keywords": [
+    "productivity"
+  ]
+}

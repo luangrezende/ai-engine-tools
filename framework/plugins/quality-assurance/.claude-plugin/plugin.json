@@ -1,0 +1,11 @@
+{
+  "name": "quality-assurance",
+  "version": "1.0.0",
+  "description": "Test strategy, Playwright E2E, regression and real-user simulation.",
+  "author": {
+    "name": "Luan Gomes"
+  },
+  "keywords": [
+    "testing"
+  ]
+}

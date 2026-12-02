@@ -1,0 +1,11 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "React, Next.js, Angular, TypeScript, web, Windows desktop and mobile.",
+  "author": {
+    "name": "Luan Gomes"
+  },
+  "keywords": [
+    "development"
+  ]
+}

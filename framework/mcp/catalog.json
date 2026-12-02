@@ -1,0 +1,176 @@
+{
+  "$comment": "Verified on 2026-11-25. Only status approved goes into a project (aet init --with-mcp). Never @latest.",
+  "servers": [
+    {
+      "id": "playwright",
+      "name": "Playwright MCP",
+      "purpose": "real browsing for visual QA, E2E and user simulation",
+      "source": "npm @playwright/mcp (microsoft/playwright-mcp)",
+      "version": "0.0.86",
+      "license": "Apache-2.0",
+      "transport": "stdio",
+      "status": "approved",
+      "risk": "medium",
+      "profiles": [
+        "react",
+        "angular",
+        "fullstack",
+        "qa"
+      ],
+      "template": "mcp/templates/playwright.json",
+      "notes": "--isolated (in-memory profile); restrict origins with --allowed-origins per project; never --extension (the real browser session)."
+    },
+    {
+      "id": "chrome-devtools",
+      "name": "Chrome DevTools MCP",
+      "purpose": "performance trace, Lighthouse and network",
+      "source": "npm chrome-devtools-mcp (ChromeDevTools/chrome-devtools-mcp)",
+      "version": "1.14.0",
+      "license": "Apache-2.0",
+      "transport": "stdio",
+      "status": "approved",
+      "risk": "medium",
+      "profiles": [
+        "frontend-performance"
+      ],
+      "template": "mcp/templates/chrome-devtools.json",
+      "notes": "--isolated --no-usage-statistics --no-performance-crux"
+    },
+    {
+      "id": "microsoft-learn",
+      "name": "Microsoft Learn MCP",
+      "purpose": "official .NET/Azure documentation",
+      "source": "https://learn.microsoft.com/api/mcp (MicrosoftDocs/mcp)",
+      "version": "remote",
+      "license": "CC-BY-4.0/MIT",
+      "transport": "http",
+      "status": "approved",
+      "risk": "low",
+      "profiles": [
+        "dotnet"
+      ],
+      "template": "mcp/templates/microsoft-learn.json",
+      "notes": "read-only; the query leaves the machine"
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "purpose": "library documentation",
+      "source": "plugin oficial context7@claude-plugins-official (upstash/context7)",
+      "version": "4.8.0",
+      "license": "MIT",
+      "transport": "http",
+      "status": "plugin",
+      "risk": "low",
+      "profiles": [],
+      "notes": "use the official plugin; community documentation is untrusted data"
+    },
+    {
+      "id": "github",
+      "name": "GitHub MCP",
+      "purpose": "issues, PRs and Actions",
+      "source": "https://api.githubcopilot.com/mcp/ (github/github-mcp-server)",
+      "version": "2.3.0",
+      "license": "MIT",
+      "transport": "http",
+      "status": "optional",
+      "risk": "high",
+      "profiles": [],
+      "notes": "prefer the gh CLI; if used: minimal-scope PAT, --read-only, restricted toolsets; DPAPI credential \"mcp:github\" read by aet mcp headers (headersHelper); enabled only with a project opt-in (aet project set <id> mcp github)",
+      "template": "mcp/templates/github.json"
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry MCP",
+      "purpose": "production errors",
+      "source": "https://mcp.sentry.dev/mcp (getsentry/sentry-mcp)",
+      "version": "remote",
+      "license": "FSL-1.1-ALv2",
+      "transport": "http",
+      "status": "optional",
+      "risk": "medium",
+      "profiles": [],
+      "notes": "allowlist of read-only tools only; OAuth; DPAPI credential \"mcp:sentry\" read by aet mcp headers (headersHelper); enabled only with a project opt-in (aet project set <id> mcp sentry)",
+      "template": "mcp/templates/sentry.json"
+    },
+    {
+      "id": "figma",
+      "name": "Figma MCP",
+      "purpose": "read a design in order to implement it",
+      "source": "https://mcp.figma.com/mcp",
+      "version": "remote",
+      "license": "proprietary",
+      "transport": "http",
+      "status": "optional",
+      "risk": "medium",
+      "profiles": [],
+      "notes": "the remote server can write to the canvas; use it read-only"
+    },
+    {
+      "id": "postgres",
+      "name": "Postgres MCP Pro",
+      "purpose": "query and index analysis",
+      "source": "pypi postgres-mcp (crystaldba/postgres-mcp)",
+      "version": "0.3.0",
+      "license": "MIT",
+      "transport": "stdio",
+      "status": "evaluate",
+      "risk": "high",
+      "profiles": [],
+      "notes": "no release since 2025-05; only --access-mode=restricted with a read-only role; the reference server was archived"
+    },
+    {
+      "id": "aws-docs",
+      "name": "AWS Documentation MCP",
+      "purpose": "AWS documentation",
+      "source": "pypi awslabs.aws-documentation-mcp-server",
+      "version": "1.2.7",
+      "license": "Apache-2.0",
+      "transport": "stdio",
+      "status": "optional",
+      "risk": "low",
+      "profiles": [],
+      "notes": "no credential; aws-api-mcp-server only with read-only IAM"
+    },
+    {
+      "id": "discord",
+      "name": "Discord MCP",
+      "purpose": "read and administer Discord servers through the owner's bot (messages, roles, channels, permissions, moderation)",
+      "source": "github SaseQ/discord-mcp (JDA), built from source",
+      "version": "e134c03",
+      "license": "MIT",
+      "transport": "stdio",
+      "status": "optional",
+      "risk": "high",
+      "profiles": [],
+      "template": "mcp/templates/discord.json",
+      "notes": "install with framework/mcp/discord/install.ps1 (pins the audited commit, Java 17+, Maven or Docker); bot token in the DPAPI credential \"mcp:discord\" via aet mcp run; bot account only, never a user token (violates the terms); guide in docs/MCP-DISCORD.md"
+    },
+    {
+      "id": "azure",
+      "name": "Azure MCP",
+      "purpose": "Azure resources",
+      "source": "npm @azure/mcp (microsoft/mcp)",
+      "version": "4.0.0-beta.10",
+      "license": "MIT",
+      "transport": "stdio",
+      "status": "rejected",
+      "risk": "high",
+      "profiles": [],
+      "notes": "only a beta is published and the GA version conflicts; reassess; prefer the az CLI"
+    },
+    {
+      "id": "sequential-thinking",
+      "name": "Sequential Thinking",
+      "purpose": "step-by-step reasoning",
+      "source": "npm @modelcontextprotocol/server-sequential-thinking",
+      "version": "2.2.0",
+      "license": "MIT",
+      "transport": "stdio",
+      "status": "rejected",
+      "risk": "low",
+      "profiles": [],
+      "notes": "duplicates the model's native thinking; no measured benefit"
+    }
+  ]
+}

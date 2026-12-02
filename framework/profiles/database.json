@@ -1,0 +1,15 @@
+{
+  "name": "database",
+  "description": "Databases: modeling, migrations and queries.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "database",
+    "security"
+  ],
+  "rules": [
+    "sql"
+  ],
+  "mcp": []
+}

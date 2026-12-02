@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+             xmlns:l="using:AIEngineTools.Desktop.Localization"
+             x:Class="AIEngineTools.Desktop.Views.ActivitiesView"
+             x:DataType="vm:ActivitiesViewModel">
+  <Grid RowDefinitions="Auto,*">
+    <WrapPanel Margin="0,0,0,8">
+      <ComboBox ItemsSource="{Binding Kinds}" SelectedItem="{Binding Kind}" MinWidth="180" Margin="0,0,8,8" AutomationProperties.Name="{l:T 'Activity type'}" />
+      <TextBox Classes="field" Text="{Binding Search}" PlaceholderText="{l:T 'Search'}" MinWidth="260" Margin="0,0,8,8" AutomationProperties.Name="{l:T 'Search activity'}" />
+    </WrapPanel>
+    <ListBox Grid.Row="1" Classes="table" ItemsSource="{Binding Rows}" AutomationProperties.Name="{l:T 'Timeline'}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:ActivityRow">
+          <Border Classes="row">
+            <Grid ColumnDefinitions="96,*" ColumnSpacing="12">
+              <TextBlock Classes="muted caption" Text="{Binding When}" VerticalAlignment="Top" Margin="0,2,0,0" />
+              <StackPanel Grid.Column="1" Spacing="1">
+                <TextBlock Text="{Binding Title}" TextWrapping="Wrap"
+                           Classes.error="{Binding Tone, Converter={x:Static vm:Tones.IsError}}" Classes.attention="{Binding Tone, Converter={x:Static vm:Tones.IsAttention}}" />
+                <TextBlock Classes="muted caption" Text="{Binding Meta}" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </Grid>
+</UserControl>

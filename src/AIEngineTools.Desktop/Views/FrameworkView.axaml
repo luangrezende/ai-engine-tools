@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+             xmlns:l="using:AIEngineTools.Desktop.Localization"
+             x:Class="AIEngineTools.Desktop.Views.FrameworkView"
+             x:DataType="vm:FrameworkViewModel">
+  <Grid RowDefinitions="Auto,*" RowSpacing="16">
+    <Border BorderBrush="{DynamicResource SectionDividerBrush}" BorderThickness="0,0,0,1" Margin="0,0,16,0">
+      <ListBox Classes="tabs" ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab}" AutomationProperties.Name="{l:T 'Framework sections'}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:TabItem">
+            <TextBlock Text="{Binding Title}" />
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Border>
+    <ContentControl Grid.Row="1" Content="{Binding SelectedTab.Page}" />
+  </Grid>
+</UserControl>

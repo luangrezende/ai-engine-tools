@@ -1,0 +1,15 @@
+{
+  "name": "infra",
+  "description": "Docker, CI, IaC and deploy (enabled by detection).",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "devops",
+    "security"
+  ],
+  "rules": [
+    "docker-ci"
+  ],
+  "mcp": []
+}

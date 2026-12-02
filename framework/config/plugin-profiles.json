@@ -1,0 +1,7 @@
+{
+  "$comment": "Global plugins that only make sense in some profiles. Sync writes false in the project settings outside those profiles (never over the owner's value) and undoes it if the profile changes. hub: true = only in the hub repository.",
+  "plugins": {
+    "frontend-design@claude-plugins-official": { "profiles": ["react", "nextjs", "angular", "static-site", "fullstack", "mobile", "saas", "desktop"] },
+    "engineering-hub@ai-engine-tools": { "hub": true }
+  }
+}

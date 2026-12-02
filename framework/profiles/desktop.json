@@ -1,0 +1,16 @@
+{
+  "name": "desktop",
+  "description": "Desktop app (Avalonia/WPF/WinUI/MAUI/Electron/Tauri).",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "frontend",
+    "design",
+    "quality-assurance"
+  ],
+  "rules": [
+    "ui"
+  ],
+  "mcp": []
+}

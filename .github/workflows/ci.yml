@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Build (warnings as errors)
+        run: dotnet build AIEngineTools.slnx -c Release -nologo
+      - name: Framework (JSON, frontmatter, links, plugins, references, duplicates, secrets)
+        run: dotnet run --project src/AIEngineTools.Cli -c Release --no-build -- validate
+        env:
+          AIET_HOME: ${{ runner.temp }}/aiet
+      - name: Hook tests (node --test)
+        run: node --test "framework/plugins/engineering-core/tests/*.test.mjs"
+      - name: .NET tests (unit, integration, security, architecture, headless desktop)
+        run: dotnet test AIEngineTools.slnx -c Release --no-build -nologo

@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AIEngineTools.Contracts/AIEngineTools.Contracts.csproj" />
+    <Project Path="src/AIEngineTools.Core/AIEngineTools.Core.csproj" />
+    <Project Path="src/AIEngineTools.Application/AIEngineTools.Application.csproj" />
+    <Project Path="src/AIEngineTools.Infrastructure/AIEngineTools.Infrastructure.csproj" />
+    <Project Path="src/AIEngineTools.Worker/AIEngineTools.Worker.csproj" />
+    <Project Path="src/AIEngineTools.Cli/AIEngineTools.Cli.csproj" />
+    <Project Path="src/AIEngineTools.Desktop/AIEngineTools.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AIEngineTools.Tests/AIEngineTools.Tests.csproj" />
+    <Project Path="tests/AIEngineTools.Desktop.Tests/AIEngineTools.Desktop.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,17 @@
+{
+  "name": "static-site",
+  "description": "Static site: HTML, CSS, accessibility, SEO and performance.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "frontend",
+    "design",
+    "quality-assurance"
+  ],
+  "rules": [
+    "static-site",
+    "ui"
+  ],
+  "mcp": []
+}

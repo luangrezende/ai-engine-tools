@@ -1,0 +1,9 @@
+{
+  "name": "minimal",
+  "description": "Core: autonomy, guard, pending items, checkpoint and metrics. Always on.",
+  "plugins": [
+    "engineering-core"
+  ],
+  "rules": [],
+  "mcp": []
+}

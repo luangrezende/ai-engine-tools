@@ -1,0 +1,21 @@
+{
+  "name": "fullstack",
+  "description": "Front end and back end in one repository: the contract between them and E2E.",
+  "extends": [
+    "minimal"
+  ],
+  "plugins": [
+    "backend",
+    "frontend",
+    "design",
+    "quality-assurance",
+    "security",
+    "database"
+  ],
+  "rules": [
+    "api-contract"
+  ],
+  "mcp": [
+    "playwright"
+  ]
+}

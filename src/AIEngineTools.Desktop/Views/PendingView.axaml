@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AIEngineTools.Desktop.ViewModels"
+             xmlns:l="using:AIEngineTools.Desktop.Localization"
+             x:Class="AIEngineTools.Desktop.Views.PendingView"
+             x:DataType="vm:PendingViewModel">
+  <Grid RowDefinitions="Auto,*" ColumnDefinitions="3*,20,2*">
+    <WrapPanel Grid.ColumnSpan="3" Margin="0,0,0,8">
+      <TextBox Classes="field" Text="{Binding Search}" PlaceholderText="{l:T 'Search title or problem'}" MinWidth="240" Margin="0,0,8,8" AutomationProperties.Name="{l:T 'Search pending items'}" />
+      <ComboBox ItemsSource="{Binding ProjectFilter}" SelectedItem="{Binding ProjectSelected}" MinWidth="160" Margin="0,0,8,8" AutomationProperties.Name="{l:T 'Filter by project'}" />
+      <ComboBox ItemsSource="{Binding Priorities}" SelectedItem="{Binding PrioritySelected}" MinWidth="100" Margin="0,0,8,8" AutomationProperties.Name="{l:T 'Filter by priority'}" />
+      <CheckBox IsChecked="{Binding IncludeResolved}" Content="{l:T 'Include resolved'}" Margin="0,0,8,8" />
+    </WrapPanel>
+    <TextBlock Grid.Row="1" Classes="muted" Margin="8,10" IsVisible="{Binding !HasRows}" Text="{l:T 'No pending items match these filters.'}" VerticalAlignment="Top" />
+    <ListBox Grid.Row="1" Classes="table" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" AutomationProperties.Name="{l:T 'Pending items'}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:PendingRow">
+          <Border Classes="row">
+            <Grid ColumnDefinitions="36,*,Auto" ColumnSpacing="10">
+              <TextBlock Text="{Binding Priority}" Classes.p1="{Binding Priority, Converter={x:Static vm:Tones.IsP1}}" Classes.p2="{Binding Priority, Converter={x:Static vm:Tones.IsP2}}" Classes.p4="{Binding Priority, Converter={x:Static vm:Tones.IsP4}}" />
+              <StackPanel Grid.Column="1" Spacing="1">
+                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Classes="muted caption" Text="{Binding Local}" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+              <StackPanel Grid.Column="2" Spacing="1">
+                <TextBlock Classes="muted caption" Text="{Binding Project}" HorizontalAlignment="Right" MaxWidth="200" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <ScrollViewer Grid.Row="1" Grid.Column="2">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="muted" Text="{l:T 'Select a pending item.'}" IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNull}}" />
+        <ContentControl Content="{Binding Selected}">
+          <ContentControl.ContentTemplate>
+            <DataTemplate x:DataType="vm:PendingRow">
+              <StackPanel Spacing="10">
+                <Border Classes="header"><TextBlock Classes="section" Text="{Binding Id}" /></Border>
+                <SelectableTextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock Classes="muted caption" TextWrapping="Wrap">
+                  <Run Text="{Binding Project}" /><Run Text=" · " /><Run Text="{Binding Category}" /><Run Text=" · " /><Run Text="{Binding Status}" />
+                </TextBlock>
+                <TextBlock Classes="label" Text="{l:T 'Problem'}" Margin="0,6,0,0" />
+                <SelectableTextBlock Text="{Binding Problem}" TextWrapping="Wrap" />
+                <TextBlock Classes="label" Text="{l:T 'Evidence'}" IsVisible="{Binding Evidence, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <SelectableTextBlock Classes="muted" Text="{Binding Evidence}" TextWrapping="Wrap" IsVisible="{Binding Evidence, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <TextBlock Classes="muted caption" Text="{Binding Local}" TextWrapping="Wrap" IsVisible="{Binding Local, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+            </DataTemplate>
+          </ContentControl.ContentTemplate>
+        </ContentControl>
+        <StackPanel Spacing="8" IsVisible="{Binding CanResolve}">
+          <Border Classes="header" Margin="0,8,0,0"><TextBlock Classes="section" Text="{l:T 'Resolve'}" /></Border>
+          <TextBox Classes="field" Text="{Binding Evidence}" PlaceholderText="{l:T 'proof of validation (test, command or commit)'}" AutomationProperties.Name="{l:T 'Evidence'}" />
+          <WrapPanel>
+            <Button Classes="btn primary" Command="{Binding ResolveCommand}" Content="{l:T 'Mark resolved'}" Margin="0,0,8,8" />
+            <Button Classes="btn" Command="{Binding AskClaudeCommand}" Content="{l:T 'Resolve with Claude'}" Margin="0,0,8,8" ToolTip.Tip="{l:T 'Opens Claude Code in the project with /engineering-core:resolve-pending'}" />
+            <Button Classes="btn ghost" Command="{Binding OpenFileCommand}" Content="{l:T 'Open file'}" Margin="0,0,8,8" />
+          </WrapPanel>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>
